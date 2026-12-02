@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1 Pharm</title>
+<meta name="description" content="USMLE Step 1 pharmacology quick review: drug cards, treatments, flashcards and a quiz. Works offline.">
+<meta name="theme-color" content="#b3122e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Step 1 Pharm">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, dense, quick to scan
+   IDEA a pocket drug handbook with a coloured thumb-index tab for each organ system
+   PICTURE the open handbook page itself: ruled drug cards and a treatment ladder
+   COLOUR top bar = the tab's colour (Pharmacology crimson, Treatment light green); below it, accents = the organ system's colour; amber marks memory tips
+   TYPE Barlow Semi Condensed for heads and labels + Source Sans 3 for text
+   LAYOUT laptop: list column beside the open card; phone: list, then the card full screen */
+:root{color-scheme:light;--bg:#fff;--ink:#17151a;--mute:#5f5a63;--line:#e7e2e6;--panel:#f6f4f6;--tip:#fff6dc;--tipline:#efcf6b;--avoid:#c2410c;--avoidbg:#fdf0e8;--good:#1d7a4a;--focus:#1e5bd8;
+ --sysink:var(--c,#b3122e);--sysd:var(--c,#b3122e);--blush:var(--cb,#fbecef);--edge:var(--ce,#e8b7c0)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141215;--ink:#f2eef1;--mute:#a79fa8;--line:#2f2a30;--panel:#1d1a1e;--tip:#2b2412;--tipline:#7a6526;--avoid:#ff9a63;--avoidbg:#2c1b12;--good:#5fd39a;--focus:#8fb2ff;
+ --sysink:var(--cl,#ff8da1);--blush:var(--cbd,#2a171c);--edge:var(--ced,#5a2a33)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141215;--ink:#f2eef1;--mute:#a79fa8;--line:#2f2a30;--panel:#1d1a1e;--tip:#2b2412;--tipline:#7a6526;--avoid:#ff9a63;--avoidbg:#2c1b12;--good:#5fd39a;--focus:#8fb2ff;
+ --sysink:var(--cl,#ff8da1);--blush:var(--cbd,#2a171c);--edge:var(--ced,#5a2a33)}}
+/* Tab colours: the top bar only. Everything below takes the organ system's colour (--c, set by script). */
+body{--band:#b3122e;--bandink:#fff}
+body.t-tx{--band:#c6ebd1;--bandink:#0d3b20}
+body.t-cards{--band:#1b2f6b;--bandink:#fff}
+:root[data-theme=dark] body{--band:#a3142e}
+:root[data-theme=dark] body.t-tx{--band:#1c4a2c;--bandink:#e4f7e9}
+:root[data-theme=dark] body.t-cards{--band:#1a2c5e;--bandink:#e6ecff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{--band:#a3142e}:root:not([data-theme=light]) body.t-tx{--band:#1c4a2c;--bandink:#e4f7e9}:root:not([data-theme=light]) body.t-cards{--band:#1a2c5e;--bandink:#e6ecff}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--stickh,180px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+h1,h2,h3,.cond{font-family:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:20;background:var(--band);color:var(--bandink)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(16px,4vw) 6px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{width:36px;height:36px;border-radius:9px;background:var(--bandink);color:var(--band);display:grid;place-items:center;font:700 19px/1 "Barlow Semi Condensed",sans-serif}
+.brand b{display:block;font:700 22px/1.05 "Barlow Semi Condensed",sans-serif;letter-spacing:-.01em}
+.brand small{display:block;font-size:13px;opacity:.85}
+.search{position:relative;flex:1 1 300px;max-width:520px}
+.search input{width:100%;height:42px;border-radius:21px;border:0;padding:0 16px;font-size:16px;background:rgba(255,255,255,.95);color:#17151a}
+.results{position:absolute;left:0;right:0;top:48px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:min(70vh,520px);overflow:auto;padding:6px}
+.results a{display:block;text-decoration:none;padding:9px 12px;border-radius:8px}
+.results a:hover,.results a.sel{background:var(--panel)}
+.results .rt{font-size:13px;color:var(--mute);margin-right:6px}
+.results .rs{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.results .none{padding:12px;color:var(--mute)}
+.tabs{display:flex;gap:4px;padding:0 max(10px,calc(4vw - 6px))}
+.tabs a{text-decoration:none;font:600 17px/1 "Barlow Semi Condensed",sans-serif;padding:13px 12px 12px;border-bottom:3px solid transparent;opacity:.82}
+.tabs a.on{opacity:1;border-color:currentColor}
+.systems{display:flex;gap:8px;padding:10px max(16px,4vw);overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:var(--toph,104px);z-index:15;scrollbar-width:none}
+.systems button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;font:600 15px/1.2 "Barlow Semi Condensed",sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px;min-height:38px}
+.systems .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#999)}
+.systems button.soon{color:var(--mute)}
+
+.systems button.on{background:var(--c);border-color:var(--c);color:#fff}
+.systems button.on .dot{background:#fff}
+.systems small{font:400 12px "Source Sans 3",sans-serif;opacity:.8}
+main{padding:0 max(16px,4vw) 40px;max-width:1240px;margin:0 auto}
+.sub{display:flex;gap:6px;padding:14px 0 10px;flex-wrap:wrap}
+.sub a{text-decoration:none;padding:8px 14px;border-radius:8px;font:600 16px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--mute);background:var(--panel)}
+.sub a.on{background:var(--sysd);color:#fff}
+.sub .count{margin-left:auto;align-self:center;font-size:14px;color:var(--mute)}
+.glance{margin-bottom:8px}
+table.gl{min-width:0;table-layout:fixed;font-size:15px;background:var(--bg)}
+.gl th:first-child{width:27%}
+.gl td:last-child{width:31%}
+.gl thead th:last-child{color:var(--avoid)}
+.gl tbody th{position:static;min-width:0;color:var(--ink)}
+.gl small{font:600 14px "Barlow Semi Condensed",sans-serif;color:var(--mute)}
+.gl td div+div{margin-top:5px}
+.gl td.none{color:var(--mute)}
+.md{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:4px}
+.md .detail{display:none}
+.md.show .list{display:none}
+.md.show .detail{display:block}
+@media(min-width:900px){.md{grid-template-columns:330px minmax(0,1fr)}.md .list,.md.show .list{display:block;position:sticky;top:calc((var(--stickh,170px) + 8px) / var(--zm,1));max-height:calc((100vh - var(--stickh,170px) - 16px) / var(--zm,1));overflow:auto;padding-right:6px}.md .detail{display:block}.back:not(.tomap){display:none!important}.back.tomap{margin-left:0!important}}
+.gh{font:700 15px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--sysink);margin:18px 0 6px;letter-spacing:.01em}
+.gh:first-child{margin-top:4px}
+.item{display:block;text-decoration:none;padding:10px 12px;border-radius:10px;border:1px solid transparent}
+.item b{display:block;font-weight:600;line-height:1.25}
+.item span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item:hover{background:var(--panel)}
+.item.on{background:var(--blush);border-color:var(--edge)}
+/* condition tree: parent row + show/hide button, indented subsections */
+.trow{display:flex;align-items:stretch;gap:4px}
+.trow>.item{flex:1;min-width:0}
+.tog{flex:none;display:flex;align-items:center;justify-content:center;gap:2px;min-width:52px;padding:0 8px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--mute);font:700 14px/1 "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.tog:hover,.tog:focus-visible{color:var(--sysink);border-color:var(--edge)}
+.tog svg{width:16px;height:16px;transition:transform .15s}
+.tnode.open>.trow>.tog{color:var(--sysink)}
+.tnode.open>.trow>.tog svg{transform:rotate(180deg)}
+.tnode:not(.open)>.kids{display:none}
+.kids{margin:0 0 6px 14px;padding-left:8px;border-left:2px solid var(--edge)}
+.parentof{font-size:15px;color:var(--mute);margin:4px 0 10px}
+.parentof a{font-weight:600}
+.subs h3{font:700 14px "Barlow Semi Condensed",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+.subs h3:first-child{margin-top:2px}
+.subs .sublist{border-left:2px solid var(--edge);padding-left:6px}
+.subs .item em{display:block;font-style:normal;font-size:13px;color:var(--sysink);margin-top:2px}
+.subs .item small{font-weight:400;color:var(--mute)}
+.gl tr.d1 th{padding-left:22px}
+.gl tr.d2 th{padding-left:40px}
+.gl tr.d1,.gl tr.d2{background:var(--panel)}
+.gl .subar{color:var(--mute);margin-right:4px}
+.card{max-width:780px;padding-bottom:20px}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:10px 0;font:600 16px "Barlow Semi Condensed",sans-serif;color:var(--sysink);cursor:pointer;min-height:44px}
+.crumb{font-size:14px;color:var(--mute);margin:8px 0 2px}
+.card h1{font-size:clamp(30px,4.2vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute)}
+.tag .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,#999);margin-right:6px;vertical-align:1px}
+.tag.go{font:inherit;font-size:14px;font-weight:600;line-height:1.4;background:var(--bg);color:var(--ink);cursor:pointer;padding:5px 12px;min-height:34px;border-color:var(--c)}
+.tag.go::after{content:" →";color:var(--mute)}
+.tag.go:hover,.tag.go:focus-visible{background:var(--panel);box-shadow:0 0 0 1px var(--c)}
+.members{border-top:2px solid var(--sysink);border-bottom:1px solid var(--line);padding:6px 0;margin-bottom:6px}
+.mem{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;padding:6px 0}
+.mem+.mem{border-top:1px dashed var(--line)}
+.mem span{font:600 15px/1.35 "Barlow Semi Condensed",sans-serif;color:var(--mute)}
+.mem div{font-weight:600}
+.lip{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.lip span{background:var(--panel);border-radius:8px;padding:6px 12px;font-size:15px}
+.lip b{font-family:"Barlow Semi Condensed",sans-serif;margin-right:6px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:17px;line-height:1.3;margin:2px 0 0;color:var(--sysink)}
+.sec.av h2{color:var(--avoid)}
+.sec ul{margin:0;padding-left:1.1em}
+.sec li{margin:3px 0}
+.sec li::marker{color:var(--mute)}
+.dl,.xl{color:var(--sysink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-style:dotted;font-weight:600}
+.pm{font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Math","DejaVu Sans",sans-serif;font-weight:400;font-size:.9em;line-height:1}
+.ar{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700}
+.out{display:inline-block;font-size:12px;font-weight:600;background:var(--tip);border:1px solid var(--tipline);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.tips{background:var(--tip);border-left:4px solid var(--tipline);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.tips h2{font-size:16px;margin:0 0 4px}
+.tips ul{margin:0;padding-left:1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px;background:var(--bg)}
+.chips a:hover{border-color:var(--sysink)}
+.src{font-size:13px;color:var(--mute);margin:14px 0 0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.pn a{text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;max-width:48%}
+.pn a small{display:block;color:var(--mute);font-size:13px}
+.pn a.nx{margin-left:auto;text-align:right}
+.note{color:var(--mute);margin:-4px 0 14px}
+.ladder{list-style:none;margin:0;padding:0;border-top:2px solid var(--sysink)}
+.ladder li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.lab{justify-self:start;font:700 14px/1.2 "Barlow Semi Condensed",sans-serif;border-radius:6px;padding:5px 9px;border:1.5px solid var(--ink)}
+.k-first .lab{background:var(--sysd);border-color:var(--sysd);color:#fff}
+.k-next .lab{border-color:var(--sysink);color:var(--sysink)}
+.k-acute .lab{border-color:var(--ink);border-style:dashed}
+.k-definitive .lab{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.k-chronic .lab{background:var(--panel);border-color:var(--line)}
+.k-note .lab{border-color:var(--line);color:var(--mute)}
+.k-avoid{background:var(--avoidbg)}
+.k-avoid .lab{border-color:var(--avoid);color:var(--avoid);margin-left:8px}
+.k-avoid div{padding-right:8px}
+.lgrid{columns:2 330px;column-gap:18px;padding-top:6px}
+.lbox{break-inside:avoid;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 18px;background:var(--bg)}
+.lbox h3{margin:0 0 6px;font-size:20px;line-height:1.15}
+.lbox ul{margin:0 0 4px;padding-left:1.1em;line-height:1.4}
+.lbox p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.tipl{color:var(--ink);background:var(--tip);border-radius:6px;padding:4px 8px;display:inline-block}
+.hl{animation:hl 1.6s ease-out}
+@keyframes hl{0%{box-shadow:0 0 0 4px var(--sysink)}100%{box-shadow:0 0 0 0 transparent}}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.jump a{text-decoration:none;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.cmp{margin:0 0 30px}
+.cmp h3{font-size:24px;line-height:1.1;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+thead th{font:700 15px/1.2 "Barlow Semi Condensed",sans-serif;border-bottom:2px solid var(--ink);background:var(--bg)}
+tbody th{font-weight:600;color:var(--mute);position:sticky;left:0;background:var(--bg);min-width:8.5em}
+.cmp p{font-size:15px;margin:8px 0 0;color:var(--mute)}
+/* step-up diagrams (B&B style): asthma staircase, COPD severity bars */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dgh{font:700 15px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--sysink);margin:4px 0 10px;letter-spacing:.01em}
+.dg{container-type:inline-size;margin:0 0 22px}
+.stairs{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-items:end}
+.stairs li{min-height:calc(66px + var(--i)*30px);background:var(--s);color:#fff;border-radius:10px 10px 4px 4px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:5px;font:600 15px/1.25 "Source Sans 3",sans-serif}
+.stairs li span{min-width:0;overflow-wrap:break-word}
+.stairs li>b,.dgbase>div>b{font:700 13px/1.1 "Barlow Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.dgbase{display:grid;gap:6px;margin-top:6px}
+.dgbase div{background:var(--s);color:#fff;border-radius:8px;padding:9px 12px;font:600 15px/1.3 "Source Sans 3",sans-serif;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:center}
+.sev{display:grid;gap:6px}
+.sev .hd{border:1px solid var(--edge);background:var(--blush);border-radius:10px;padding:8px 10px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sev .hd b{font:700 17px/1.15 "Barlow Semi Condensed",sans-serif;color:var(--sysink)}
+.sev .hd span{font-size:14px;color:var(--mute)}
+.nw{white-space:nowrap}
+.meter{display:flex;gap:3px;margin-top:6px}
+.meter i{flex:1;height:5px;border-radius:3px;background:var(--edge)}
+.meter i.on{background:var(--sysd)}
+.sevbar{grid-column:var(--from) / -1;background:var(--s);color:#fff;border-radius:8px;padding:9px 12px;font:600 15px/1.25 "Source Sans 3",sans-serif;min-width:0}
+.dgaside{display:inline-block;margin:10px 0 0;border:1px solid var(--line);border-left:4px solid var(--sysd);border-radius:8px;padding:7px 12px;font-size:15px;color:var(--ink)}
+.dgaside>b{font:700 15px "Barlow Semi Condensed",sans-serif;color:var(--sysink);margin-right:8px}
+@container (max-width:560px){
+ .stairs{display:flex;flex-direction:column;align-items:flex-start}
+ .stairs li{min-height:0;width:calc(100% - (var(--n,6) - 1 - var(--i))*10.8%);border-radius:4px 10px 10px 4px;flex-direction:row;align-items:baseline;gap:10px;padding:9px 12px}
+ .stairs li>b{flex:none;width:4.4em;white-space:nowrap}
+ .dgbase{display:block}
+ .dgbase div{justify-content:flex-start}
+ .sev .hd{padding:7px 7px 8px}
+ .sev .hd b{font-size:15px}
+ .sev .hd span{font-size:13px}
+ .sevbar{font-size:14px;padding:8px 10px}
+}
+.stairs .dl,.dgbase .dl,.sevbar .dl{color:inherit}
+.stairs.slab li>b{white-space:normal}
+@container (max-width:560px){.stairs.slab li>b{width:6.6em}}
+/* ---------- antimicrobial maps: colour = meaning (Gram stain purple/pink, Pseudomonas blue-green, S aureus gold) ---------- */
+:root{--violet:#6d28d9;--violet-b:#f2edfd;--pink:#be185d;--pink-b:#fdeef5;--teal:#0f766e;--teal-b:#e6f5f2;--gold:#a16207;--gold-b:#fdf4d8;
+ --orange:#c2410c;--orange-b:#fdede4;--stone:#57534e;--stone-b:#f1eeec;--blue:#1d4ed8;--blue-b:#eaf0fd;--indigo:#4338ca;--indigo-b:#eef0fd;
+ --cyan:#0e7490;--cyan-b:#e4f4f8;--plum:#86198f;--plum-b:#f8ebf9;--slate:#475569;--slate-b:#eef1f5;--red:#b91c1c;--red-b:#fdecec;--green:#15803d;--green-b:#e8f6ec;--ontone:#fff}
+:root[data-theme=dark]{--violet:#b9a0f7;--violet-b:#251c38;--pink:#f48bbd;--pink-b:#371a28;--teal:#5fd3c2;--teal-b:#12302c;--gold:#f0c35a;--gold-b:#33280f;
+ --orange:#fb9a6c;--orange-b:#3a2014;--stone:#c9c2bc;--stone-b:#2a2624;--blue:#93b4fb;--blue-b:#17223d;--indigo:#a8a6fb;--indigo-b:#1d1c3d;
+ --cyan:#6fd0e6;--cyan-b:#10292f;--plum:#ea93f2;--plum-b:#331735;--slate:#b6c2d3;--slate-b:#22272e;--red:#fb8b8b;--red-b:#3a1717;--green:#7bd99a;--green-b:#13301d;--ontone:#141215}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--violet:#b9a0f7;--violet-b:#251c38;--pink:#f48bbd;--pink-b:#371a28;--teal:#5fd3c2;--teal-b:#12302c;--gold:#f0c35a;--gold-b:#33280f;
+ --orange:#fb9a6c;--orange-b:#3a2014;--stone:#c9c2bc;--stone-b:#2a2624;--blue:#93b4fb;--blue-b:#17223d;--indigo:#a8a6fb;--indigo-b:#1d1c3d;
+ --cyan:#6fd0e6;--cyan-b:#10292f;--plum:#ea93f2;--plum-b:#331735;--slate:#b6c2d3;--slate-b:#22272e;--red:#fb8b8b;--red-b:#3a1717;--green:#7bd99a;--green-b:#13301d;--ontone:#141215}}
+.dgm{--tc:var(--sysink);--tb:var(--blush)}
+.tn-violet,.tn-gpos{--tc:var(--violet);--tb:var(--violet-b)} .tn-pink,.tn-gneg{--tc:var(--pink);--tb:var(--pink-b)}
+.tn-teal,.tn-pseudo{--tc:var(--teal);--tb:var(--teal-b)} .tn-gold,.tn-staph{--tc:var(--gold);--tb:var(--gold-b)}
+.tn-orange,.tn-entero{--tc:var(--orange);--tb:var(--orange-b)} .tn-stone,.tn-anaer{--tc:var(--stone);--tb:var(--stone-b)}
+.tn-blue,.tn-atyp{--tc:var(--blue);--tb:var(--blue-b)} .tn-indigo,.tn-pen{--tc:var(--indigo);--tb:var(--indigo-b)}
+.tn-cyan,.tn-ceph{--tc:var(--cyan);--tb:var(--cyan-b)} .tn-plum,.tn-carb{--tc:var(--plum);--tb:var(--plum-b)}
+.tn-slate,.tn-mono,.tn-info,.tn-stat{--tc:var(--slate);--tb:var(--slate-b)} .tn-red,.tn-avoid,.tn-kill{--tc:var(--red);--tb:var(--red-b)}
+.tn-green,.tn-good{--tc:var(--green);--tb:var(--green-b)} .tn-sys{--tc:var(--sysink);--tb:var(--blush)}
+.tn-both{--tc:var(--violet);--tb:var(--violet-b);--tg:linear-gradient(90deg,var(--violet),var(--pink))}
+.chs{display:flex;flex-wrap:wrap;gap:5px}
+.ch{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;border-radius:14px;padding:3px 10px 4px;font:600 14px/1.3 "Source Sans 3",sans-serif;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--tc,var(--sysink))}
+a.ch:hover,a.ch:focus-visible{background:var(--tb,var(--panel))}
+.ch small{font-weight:400;font-size:12.5px;color:var(--mute)}
+.ch.nl{border:1px dashed var(--line);font-weight:400;color:var(--ink)}
+.ch.here{background:var(--sysd);border-color:var(--sysd);color:#fff;box-shadow:0 0 0 3px var(--edge)}
+.ch.here small{color:#fff;opacity:.85}
+.ch .dots{display:inline-flex;gap:2px;align-self:center}
+.ch .dots i{display:block;width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.bdgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.bdg{font:600 12.5px/1.3 "Source Sans 3",sans-serif;border-radius:6px;padding:2px 7px;background:var(--tb);color:var(--ink);border-left:4px solid var(--tc)}
+.dgleg{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.mgh{font-size:26px;line-height:1.1;margin:26px 0 4px;color:var(--sysink)}
+.mapbox{border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;background:var(--bg)}
+.mapbox h3{margin-bottom:2px}
+.mcap{font-size:15px!important;color:var(--mute);margin:0 0 12px!important}
+.mj{flex-direction:column;gap:8px}
+.mj div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mj b{font:700 14px "Barlow Semi Condensed",sans-serif;color:var(--mute);min-width:9.5em}
+.onmap{margin:14px 0 6px}
+.onmap .dgh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dgmore{font:600 14px "Source Sans 3",sans-serif;color:var(--sysink)}
+.dg .has{box-shadow:0 0 0 2px var(--sysd)}
+.dg .bfr.has{box-shadow:none}.bfr.has .bfc{box-shadow:0 0 0 2px var(--sysd);background:var(--blush)}
+/* cell target map */
+.cw{border:7px double var(--tc);border-radius:30px;padding:10px 12px 12px;background:var(--tb)}
+.cm{border:2px dashed var(--tc);border-radius:22px;padding:10px 12px 12px;margin-top:10px;background:var(--bg)}
+.clab{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 4px 7px}
+.clab>b{font:700 14px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--tc)}
+.clab span{font-size:14px;color:var(--mute)}
+.czones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.cin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:10px}
+.cz,.cp{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 10px 10px;min-width:0}
+.cm .cz{background:var(--tb)}
+.cp{border-radius:18px 18px 18px 6px;border-top:4px solid var(--tc)}
+.cz h4,.cp h4{margin:0 0 3px;font:700 16px/1.2 "Barlow Semi Condensed",sans-serif}
+.cz p,.cp p{margin:0 0 6px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.cz p.zn,.cp p.zn{margin:6px 0 0;color:var(--ink)}
+/* family tree */
+.troot{max-width:600px;margin:0 auto;text-align:center;border:2px solid var(--sysink);border-radius:14px;padding:9px 14px;background:var(--blush)}
+.troot>b{display:block;font:700 19px/1.2 "Barlow Semi Condensed",sans-serif}
+.troot>span{display:block;font-size:14px;color:var(--mute)}
+.tkids{list-style:none;margin:0;padding:14px 0 0;display:grid;gap:10px;position:relative}
+.tkids::before{content:"";position:absolute;top:0;left:50%;height:14px;border-left:2px solid var(--mute)}
+.tk{position:relative;padding-top:14px;min-width:0}
+.tk::before,.tk::after{content:"";position:absolute;top:0;height:14px;width:calc(50% + 5px);border-top:2px solid var(--mute)}
+.tk::before{right:50%}
+.tk::after{left:50%;border-left:2px solid var(--mute)}
+.tk:first-child::before,.tk:last-child::after{border:0}
+.tk:last-child::before{border-right:2px solid var(--mute);border-radius:0 8px 0 0}
+.tk:first-child::after{border-radius:8px 0 0 0}
+.tf{border-radius:12px;background:var(--tc);color:var(--ontone);padding:8px 10px 9px}
+.tf>b{display:block;font:700 18px/1.15 "Barlow Semi Condensed",sans-serif}
+.tf>span{display:block;font-size:13.5px;line-height:1.3;opacity:.92}
+.tf .chs{margin-top:6px}
+.tf .dl,.tf .xl{color:inherit}
+.tsub{list-style:none;margin:8px 0 0 8px;padding:0 0 0 12px;border-left:2px solid var(--tc)}
+.ts{position:relative;margin:0 0 8px;border:1px solid var(--line);border-radius:10px;padding:7px 9px 8px;background:var(--bg)}
+.ts::before{content:"";position:absolute;left:-14px;top:15px;width:12px;border-top:2px solid var(--tc)}
+.ts>b{display:block;font:700 15.5px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--tc)}
+.ts>span{display:block;font-size:13.5px;line-height:1.35;color:var(--mute);margin:1px 0 5px}
+.ts>p,.tnote{margin:5px 0 0;font-size:13.5px;color:var(--ink)}
+.tside{margin-top:14px;border:2px dashed var(--tc);border-radius:14px;padding:9px 12px 11px;background:var(--tb)}
+.tside>b{font:700 17px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--tc)}
+.tside p{margin:2px 0 7px;font-size:14.5px}
+/* butterfly: gram-positive reach (left) vs gram-negative reach (right) */
+.bfr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19em) minmax(0,1fr);grid-template-areas:"l c r";gap:8px 12px;align-items:center;margin:0 0 8px}
+.bfr .bfb.l,.bfh.l{grid-area:l}.bfr .bfc{grid-area:c}.bfr .bfb.r,.bfh.r{grid-area:r}
+.bfh{font:700 14px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.bfh.l{text-align:right;color:var(--violet)}.bfh.r{color:var(--pink)}
+.bfb{display:flex;gap:3px;height:26px;width:100%;max-width:290px}
+.bfr .bfb.l{justify-self:end}
+.bfb.l{flex-direction:row-reverse}
+.bfb i{flex:1;border-radius:5px;background:var(--panel);border:1px solid var(--line)}
+.bfb.l i.on{background:var(--violet);border-color:var(--violet)}.bfb.r i.on{background:var(--pink);border-color:var(--pink)}
+.bfc{border:1px solid var(--line);border-radius:12px;padding:7px 10px 8px;background:var(--bg);text-align:center}
+.bfc>b{display:block;font:700 16.5px/1.2 "Barlow Semi Condensed",sans-serif;margin-bottom:4px}
+.bfc .chs,.bfc .bdgs{justify-content:center}
+/* spectrum grid */
+.gscroll{overflow-x:auto}
+table.spec{border-collapse:separate;border-spacing:3px 3px;min-width:0;width:100%;table-layout:fixed;font-size:14px}
+table.spec th,table.spec td{border:0;padding:0;background:none;position:static;min-width:0}
+table.spec col.lc{width:38%}
+table.spec thead th{vertical-align:bottom;text-align:center;border:0;font:inherit}
+table.spec thead th.gc{text-align:left;vertical-align:bottom;font:400 13px/1.3 "Source Sans 3",sans-serif;color:var(--mute);padding:0 6px 4px 0}
+table.spec thead button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:flex-end;width:100%;min-height:112px;border-radius:8px 8px 0 0;padding:6px 0 5px;color:var(--tc);border-bottom:4px solid var(--tc);font:700 14px/1.1 "Barlow Semi Condensed",sans-serif}
+table.spec thead button span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+table.spec thead button:hover,table.spec thead button[aria-pressed=true]{background:var(--tb)}
+table.spec thead button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--tc)}
+table.spec thead button:focus-visible{outline:2px solid var(--focus)}
+table.spec thead button:disabled{cursor:default}
+table.spec tbody th{padding:3px 6px 3px 0;vertical-align:middle;text-align:left;font-weight:400;color:var(--ink)}
+table.spec tbody th small{display:block;font-size:12.5px;line-height:1.25;color:var(--mute);margin:2px 0 0 4px}
+table.spec tr.sg th{padding:12px 0 2px;font:700 14px "Barlow Semi Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+table.spec td{vertical-align:middle;position:relative}
+table.spec td i{display:block;height:24px;border-radius:5px;background:var(--panel);border:1px solid var(--line)}
+table.spec td i.v2{background:var(--tc);border-color:var(--tc)}
+table.spec td i.v1{background:repeating-linear-gradient(135deg,var(--tc) 0 3px,var(--tb) 3px 7px);border-color:var(--tc)}
+table.spec td sup{position:absolute;top:-2px;right:2px;font-size:11px;font-weight:700;color:var(--ink)}
+table.spec tr.has th .ch{box-shadow:0 0 0 3px var(--edge)}
+table.spec tr.dim{opacity:.18}
+.gsum{min-height:1.4em;font:600 15px "Source Sans 3",sans-serif;color:var(--sysink);margin:0 0 6px}
+.gkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin:8px 0 0;align-items:center}
+.gkey i{display:inline-block;width:22px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid var(--slate)}
+.gkey i.v2{background:var(--slate)}.gkey i.v1{background:repeating-linear-gradient(135deg,var(--slate) 0 3px,var(--slate-b) 3px 7px)}.gkey i.v0{background:var(--panel)}
+/* clubs (Venn-style: dots show the other clubs a drug also belongs to) */
+.clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.club{position:relative;border:1px solid var(--line);border-radius:14px;padding:13px 12px 12px;background:var(--bg);overflow:hidden}
+.club::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--tg,var(--tc))}
+.club h4{margin:0;font:700 18px/1.15 "Barlow Semi Condensed",sans-serif;color:var(--tc)}
+.club.tn-both h4{color:var(--ink)}
+.club>p{margin:2px 0 8px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.club>p.cln{margin:8px 0 0;color:var(--ink)}
+/* pathway flow: substrates/stages on the left, what blocks or acts there on the right */
+.flow{list-style:none;margin:0;padding:0}
+.flow li{display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr);gap:4px 14px;align-items:center}
+.fn{border:2px solid var(--tc);border-radius:12px;padding:7px 10px 8px;background:var(--tb);text-align:center}
+.fn>b{display:block;font:700 16.5px/1.2 "Barlow Semi Condensed",sans-serif}
+.fn>span{display:block;font-size:13.5px;line-height:1.3;color:var(--mute)}
+.fac{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:2px 0}
+.fac .arr{font:700 20px/1 system-ui,sans-serif;color:var(--mute)}
+.fac .fe{font:700 14.5px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--ink);border-left:2px solid var(--line);padding-left:8px;text-align:left}
+.fx{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0}
+.fxl{font:700 13px "Barlow Semi Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--avoid)}
+.fxl::before{content:"⊘ "}
+.fxl.u{color:var(--sysink)}.fxl.u::before{content:"→ "}
+.fx .ch.b{border-color:var(--avoid)}
+.fxn{flex-basis:100%;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.flow li.has,table.spec tr.has{box-shadow:none}
+@container (max-width:620px){
+ .tkids{display:block!important;padding-top:10px}
+ .tkids::before,.tk::before,.tk::after{display:none}
+ .tk{padding-top:0;margin-bottom:12px}
+ .bfr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c c" "l r";gap:5px 3px;margin-bottom:14px}
+ .bfr.bfhead{grid-template-areas:"l r";margin-bottom:6px;column-gap:16px}
+ .bfb{height:18px}
+ table.spec col.lc{width:34%}
+ table.spec{border-spacing:2px 3px;font-size:13px}
+ table.spec thead button{min-height:100px;font-size:13px}
+ table.spec td i{height:22px}
+ .flow li{grid-template-columns:minmax(0,1fr)}
+ .flow li .fx{padding:0 0 4px 14px}
+ .flow li .fx:empty{display:none}
+ .fac{justify-content:flex-start;padding-left:14px}
+}
+/* treatment algorithms (flowcharts): a spine of steps, decisions that split into branches, side exits on the right */
+.algo .al{list-style:none;margin:0;padding:0}
+.algo .an,.algo .aa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34em) minmax(0,1fr);column-gap:14px;align-items:center}
+.algo .an>*,.algo .aa>*{grid-column:2}
+.algo.sd .an,.algo.sd .aa{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.algo.sd .an>*,.algo.sd .aa>*{grid-column:1}
+.algo.sd .an>.aside2{grid-column:2}
+.algo .an>.abr{grid-column:1/-1}
+.algo .abc .an,.algo .abc .aa{grid-template-columns:minmax(0,1fr)}
+.algo .abc .an>*,.algo .abc .aa>*{grid-column:1}
+.algo .abc .an>.aside2{margin-top:6px}
+.ab{border:2px solid var(--tc);border-radius:12px;padding:8px 12px 9px;text-align:center;background:var(--bg);min-width:0}
+.ab>b{display:block;font:600 15.5px/1.3 "Source Sans 3",sans-serif}
+.ab .as{display:block;font-size:13.5px;line-height:1.35;color:var(--mute);margin-top:3px}
+.ab .chs{justify-content:center;margin:7px 0 2px}
+.ab.ab-s{background:var(--sysd);border-color:var(--sysd);color:#fff;border-radius:999px;padding:8px 18px 9px}
+.ab.ab-s .as{color:#fff;opacity:.88}
+.ab.ab-s .dl,.ab.ab-s .xl{color:#fff}
+.ab.ab-q{border-style:dashed;background:var(--blush)}
+.ab.ab-e{border-width:4px;border-style:double;background:var(--blush)}
+.ab.ab-w{border-color:var(--avoid);background:var(--avoidbg)}
+.qm,.wm{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;background:var(--sysd);color:#fff;font:800 12.5px/1 "Source Sans 3",sans-serif;margin-right:6px;vertical-align:.12em}
+.wm{background:var(--avoid)}
+.an.here>.ab{box-shadow:0 0 0 3px var(--sysd)}
+.yah{display:block;width:max-content;margin:-1px auto 5px;font:700 11.5px/1 "Barlow Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;color:#fff;background:var(--sysd);border-radius:999px;padding:3px 9px}
+.aside2{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:8px;padding:7px 10px;background:var(--bg);text-align:left;min-width:0}
+.aside2.tn-avoid,.aside2.tn-red{background:var(--avoidbg)}
+.aside2 .sarr{font-weight:800;color:var(--tc)}
+.aside2 b{font-weight:700}
+.aa{min-height:32px}
+.aaw{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:8px;align-items:center}
+.aaw .arr{grid-column:2;font:700 19px/1 system-ui,sans-serif;color:var(--mute);padding:3px 0}
+.aaw .av{grid-column:3;font:600 13.5px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--sysink);text-align:left}
+.abr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;position:relative;padding-top:20px;margin-top:2px}
+.abr::before{content:"";position:absolute;top:10px;left:calc((100% - (var(--n) - 1) * 14px) / var(--n) / 2);right:calc((100% - (var(--n) - 1) * 14px) / var(--n) / 2);border-top:2px solid var(--edge)}
+.abr::after{content:"";position:absolute;top:0;left:calc(50% - 1px);height:10px;border-left:2px solid var(--edge)}
+.algo.sd .abr::after{left:calc((100% - 14px) * .2826 - 1px)}
+.abc{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.abc::before{content:"";position:absolute;top:-10px;left:calc(50% - 1px);height:10px;border-left:2px solid var(--edge)}
+.abl{align-self:center;text-align:center;font:700 14px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--sysink);background:var(--blush);border:1.5px solid var(--edge);border-radius:999px;padding:4px 11px;max-width:100%}
+@container (max-width:620px){
+ .algo .an,.algo .aa,.algo.sd .an,.algo.sd .aa{grid-template-columns:minmax(0,1fr)}
+ .algo .an>*,.algo .aa>*,.algo.sd .an>*,.algo.sd .aa>*,.algo.sd .an>.aside2{grid-column:1}
+ .algo .an>.aside2{margin-top:6px}
+ .abr{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:6px}
+ .abr::before,.abr::after,.abc::before{display:none}
+ .abc{border-left:3px solid var(--edge);padding-left:10px}
+ .abl{align-self:flex-start;text-align:left}
+}
+/* Treatment → At a glance: ladders, algorithms and disease tables sit under their condition group */
+.txc{border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px;margin:14px 0 22px;background:var(--bg)}
+.txc h3{font-size:21px;margin-bottom:6px}
+.cmp p.txk{font:700 12px/1 "Barlow Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--sysink);margin:2px 0 6px}
+.txc .mcap{margin:-2px 0 12px!important}
+.txj .tkd{font:700 11px/1 "Barlow Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-right:6px}
+.glance>.gh{font-size:17px}
+.empty{padding:40px 0;max-width:620px}
+.empty h2{font-size:30px;margin:0 0 8px;color:var(--sysink)}
+.empty .chips a{color:var(--sysink);border-color:var(--edge)}
+.fc{max-width:760px;margin:0 auto;padding-top:14px}
+.fcbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.seg{display:flex;background:var(--panel);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:8px;cursor:pointer;font:600 15px "Barlow Semi Condensed",sans-serif;min-height:40px;color:var(--mute)}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.stats{display:flex;gap:16px;font-size:15px;color:var(--mute)}
+.stats b{color:var(--ink);font-size:18px;margin-right:3px;font-variant-numeric:tabular-nums}
+.prog{height:6px;background:var(--panel);border-radius:3px;margin:16px 0 14px;overflow:hidden}
+.prog div{height:100%;background:var(--sysink);transition:width .3s}
+.flash{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;min-height:300px;text-align:left;border:1px solid var(--line);border-top:6px solid var(--sysd);border-radius:16px;background:var(--bg);padding:22px clamp(18px,4vw,34px);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.kind{font:600 14px "Barlow Semi Condensed",sans-serif;color:var(--mute)}
+.q{font:600 clamp(23px,3.4vw,30px)/1.2 "Barlow Semi Condensed",sans-serif;margin:12px 0 16px;letter-spacing:-.01em;text-wrap:balance}
+.a{border-top:1px dashed var(--line);padding-top:14px;font-size:clamp(17px,2.2vw,19px)}
+.a a{font-size:15px;display:inline-block;margin-top:10px}
+.hint{color:var(--mute);font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;margin-top:14px}
+.acts small{display:block;font:600 13px "Source Sans 3",sans-serif;opacity:.85;margin-top:1px}
+.acts .easy{border-color:var(--sysd);color:var(--sysink)}
+.fcopts{display:flex;gap:10px;margin-bottom:12px}
+.fcsel{display:flex;flex-direction:column;gap:3px;flex:1 1 0;min-width:0;font:600 13px "Barlow Semi Condensed",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.fcsel.sm{flex:0 0 auto}
+.fcsel.sm select{width:96px}
+.fcsel select{font:600 16px "Source Sans 3",sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:44px;max-width:100%}
+.fcnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px;min-height:34px}
+.fcback:disabled{opacity:.35;cursor:default;text-decoration:none}
+.fcwrap{position:relative;touch-action:pan-y;transition:transform .2s}
+.fcwrap.drag{transition:none}
+.fcwrap[data-sw=got] .flash{box-shadow:0 0 0 3px var(--good)}
+.fcwrap[data-sw=again] .flash{box-shadow:0 0 0 3px var(--avoid)}
+.flash{padding-right:64px!important}
+.star{position:absolute;top:12px;right:10px;width:46px;height:46px;border:0;border-radius:10px;background:none;font-size:27px;line-height:1;color:var(--mute);cursor:pointer}
+.star:hover{background:var(--panel)}
+.star.on{color:#d99a00}
+.swipes{display:none}
+@media(hover:none),(pointer:coarse){.keys{display:none}.swipes{display:block}}
+.acts button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:700 18px "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.acts .again{border-color:var(--avoid);color:var(--avoid)}
+.acts .got{background:var(--good);border-color:var(--good);color:#fff}
+.acts button:disabled{opacity:.35;cursor:default}
+.fcfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mute)}
+.link{border:0;background:none;color:var(--sysink);font-weight:600;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:2px}
+.btn{border:0;border-radius:10px;background:var(--sysd);color:#fff;padding:12px 18px;font:700 17px "Barlow Semi Condensed",sans-serif;cursor:pointer;min-height:46px}
+.done{text-align:center;padding:36px 10px}
+.done h2{font-size:32px;margin:0 0 6px}
+footer{border-top:1px solid var(--line);padding:18px max(16px,4vw) 28px;font-size:14px;color:var(--mute);max-width:1240px;margin:0 auto}
+footer p{margin:4px 0}
+@media(max-width:600px){
+ .bar{padding-bottom:8px;flex-wrap:nowrap;gap:10px}.brand{margin-right:0}.brand>div{display:none}
+ .search{flex:1 1 0;max-width:none}
+ .systems{position:static}
+ .tabs a{font-size:16px;padding:12px 9px 11px}
+ .sec,.ladder li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .k-avoid div{padding:0 8px}
+ .mem{grid-template-columns:minmax(0,1fr);gap:0}
+ .pn a{max-width:100%;flex:1 1 100%}
+ .stats{gap:10px}
+ table{font-size:14px}
+ .gl thead{display:none}
+ .gl,.gl tbody,.gl tr,.gl th,.gl td{display:block;width:auto!important}
+ .gl tr{border-bottom:1px solid var(--line);padding:10px 0}
+ .gl th,.gl td{border:0;padding:3px 0}
+ .gl td::before{content:attr(data-l);display:block;font:700 13px "Barlow Semi Condensed",sans-serif;color:var(--sysink)}
+ .gl td[data-l=Avoid]::before{color:var(--avoid)}
+ .gl td.none{display:none}
+ .gl tr.d1 th,.gl tr.d1 td{padding-left:16px}
+ .gl tr.d2 th,.gl tr.d2 td{padding-left:30px}
+ .mj b{min-width:0;flex-basis:100%}
+}
+/* display menu (theme + text size), copy-link buttons, back-to-top, search highlights, swipe slide-in */
+.tabs{align-items:center}
+.dispbtn{margin-left:auto;flex:none;display:grid;place-items:center;width:42px;height:38px;border-radius:10px;border:1px solid color-mix(in srgb,var(--bandink) 35%,transparent);background:transparent;color:var(--bandink);font:700 17px/1 "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.dispbtn[aria-expanded=true],.dispbtn:hover{background:color-mix(in srgb,var(--bandink) 14%,transparent)}
+.disp{position:absolute;right:max(10px,calc(4vw - 6px));top:100%;margin-top:6px;z-index:40;width:min(300px,calc(100vw - 20px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.22);padding:14px}
+.disp h4{margin:0 0 6px;font:700 13px "Barlow Semi Condensed",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.disp .seg{margin-bottom:14px}.disp .seg button{flex:1}
+.zrow{display:flex;align-items:center;gap:8px}
+.zrow button{width:46px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 17px "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.zrow button:disabled{opacity:.35;cursor:default}
+.zrow output{flex:1;text-align:center;font:700 17px "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.zrow .link{flex:none}
+.top{position:sticky}
+#main,footer{zoom:var(--zm,1)}
+.crumbrow,.boxhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.crumbrow .crumb{flex:1}
+.boxhead h3{flex:1}
+.cpy{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:5px 11px;font:600 13px "Source Sans 3",sans-serif;cursor:pointer;min-height:32px;margin-top:4px;max-width:100%}
+.cpy svg{width:15px;height:15px;flex:none}
+.cpy:hover{color:var(--sysink);border-color:var(--edge)}
+.cpy.ok{color:var(--good);border-color:var(--good)}
+.cpy input{font:13px "Source Sans 3",sans-serif;border:0;background:none;color:var(--ink);width:min(60vw,320px)}
+.totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--sysink);box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center}
+.totop[hidden]{display:none}
+.totop svg{width:22px;height:22px}
+mark.srch{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
+:root[data-theme=dark] mark.srch{background:#6b5a10}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) mark.srch{background:#6b5a10}}
+.results mark{background:none;color:var(--sysink);font-weight:700}
+@keyframes inR{from{transform:translateX(28px);opacity:.3}}@keyframes inL{from{transform:translateX(-28px);opacity:.3}}
+.card.inR{animation:inR .22s ease-out}.card.inL{animation:inL .22s ease-out}
+/* personal notes */
+.mynote .nbox{min-width:0}
+.nadd{padding:2px 0}
+.nta{display:block;width:100%;min-height:84px;resize:vertical;font:16px/1.45 "Source Sans 3",sans-serif;color:var(--ink);background:var(--tip);border:1px solid var(--tipline);border-radius:10px;padding:10px 12px;overflow:hidden}
+.nta:focus{outline:2px solid var(--focus);outline-offset:1px}
+.nst{display:flex;justify-content:space-between;gap:10px;margin:4px 0 0;font-size:13px;color:var(--mute)}
+.nst span{color:var(--good);font-weight:600}
+.nmk{width:14px;height:14px;margin-left:6px;vertical-align:-1px;color:var(--sysink)}
+/* Tips page */
+.tj button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tj button:hover{border-color:var(--sysink)}
+.tj .tjrow{flex:1 1 0;min-width:0}
+@media(max-width:600px){.tj .tjrow{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tj .tjrow::-webkit-scrollbar{display:none}.tj .tjrow button{flex:none}}
+.tgrid{columns:2 320px;column-gap:16px}
+.tipc{break-inside:avoid;background:var(--tip);border-left:4px solid var(--tipline);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 12px}
+.tipt{display:block;font:700 17px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--sysink);text-decoration:none;margin-bottom:4px}
+.tipt:hover{text-decoration:underline}
+.tipc ul{margin:0;padding-left:1.1em}
+.tipc li+li{margin-top:3px}
+.tipk{display:block;font:700 11px/1 "Barlow Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin-bottom:4px}
+.tipc .subar{color:var(--mute)}
+/* Flashcards / quiz switch and the "Which drug?" quiz */
+.fc .sub{padding-top:0}
+.seg button small{font:600 12px "Source Sans 3",sans-serif;opacity:.75;margin-left:2px}
+.seg button:disabled{opacity:.4;cursor:default}
+.qzbar{margin-bottom:14px}
+.seg button.hasmiss small{color:var(--avoid);opacity:1;font-weight:700}
+.qzbar .stats{align-items:center}
+.qcard{border:1px solid var(--line);border-top:6px solid var(--sysd);border-radius:16px;background:var(--bg);padding:20px clamp(16px,4vw,32px) 22px;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.qcard .q{margin:10px 0 16px}
+.qopts{display:grid;gap:10px}
+.qo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:54px;padding:9px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 18px/1.25 "Source Sans 3",sans-serif;cursor:pointer}
+.qo:not([aria-disabled]):hover{border-color:var(--sysink)}
+.qo kbd{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--panel);color:var(--mute);font:700 14px "Barlow Semi Condensed",sans-serif}
+.qo>span{flex:1}
+.qo em{flex:none;font-style:normal;font-weight:700;font-size:20px}
+.qo[aria-disabled]{cursor:default}
+.qo.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 13%,var(--bg))}
+.qo.ok em,.qo.ok kbd{color:var(--good)}
+.qo.no{border-color:var(--avoid);background:var(--avoidbg)}
+.qo.no em,.qo.no kbd{color:var(--avoid)}
+.qo.dim{opacity:.5}
+.qfb{margin-top:16px}
+.qnext{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qv{margin:0;font-size:18px}
+.qv.ok b{color:var(--good)}
+.qv.no>b:first-child{color:var(--avoid)}
+.qelse{margin:12px 0 6px;color:var(--mute)}
+.qlist{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.qlist h3{font-size:18px;margin:0 0 6px;color:var(--sysink)}
+.qlist ul{margin:0;padding-left:1.1em}
+.qlist li{margin:2px 0}
+.qlist p{margin:8px 0 0}
+.qnote{font-size:14px;color:var(--mute);margin:14px 0 0}
+@media(max-width:600px){.sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}.sub::-webkit-scrollbar{display:none}.sub a{flex:none;padding:8px 9px}}
+@media(max-width:600px){.qo{font-size:17px}.qzbar .seg{flex:1 1 100%}.qzbar .seg button{flex:1;padding:8px 5px;white-space:nowrap}.qnext .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* standalone app: "new version ready" notice */
+.upd{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.upd[hidden]{display:none}
+.upd button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:7px 14px;background:var(--bg);color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="bar">
+    <div class="brand"><span class="logo" aria-hidden="true">Rx</span><div><b>Step 1 Pharm</b><small id="sysname">Cardiovascular</small></div></div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search a drug, disease or list…" autocomplete="off" aria-label="Search">
+      <div class="results" id="results" hidden></div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#pharm" data-tab="pharm">Pharmacology</a>
+    <a href="#tx" data-tab="tx">Treatment</a>
+    <a href="#cards" data-tab="cards">Flashcards</a>
+    <button class="dispbtn" type="button" id="dispbtn" aria-expanded="false" aria-controls="disp" title="Theme and text size">Aa</button>
+  </nav>
+  <div class="disp" id="disp" hidden role="dialog" aria-label="Display settings"></div>
+</header>
+<div class="systems" id="systems" role="toolbar" aria-label="Organ systems"></div>
+<main id="main"></main>
+<button class="totop" id="totop" type="button" hidden aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<footer>
+  <p><b>Sources:</b> First Aid for the USMLE Step 1 2024 (FA), Boards &amp; Beyond slides (B&amp;B: Cardiology, Renal, Pulmonary, Endocrine, Reproductive, Hematology, MSK, Dermatology, Immunology, Infectious Disease, Gastrointestinal, Neurology, Psychiatry), Pathoma. Rewritten and condensed — every card lists its sources.</p>
+  <p>Facts tagged <span class="out">outside source</span> are not in those three resources; they were added only where certain.</p>
+</footer>
+
+<script src="data/cardio.js"></script>
+<script src="data/renal.js"></script>
+<script src="data/resp.js"></script>
+<script src="data/endo.js"></script>
+<script src="data/repro.js"></script>
+<script src="data/heme.js"></script>
+<script src="data/msk.js"></script>
+<script src="data/immuno.js"></script>
+<script src="data/micro.js"></script>
+<script src="data/gi.js"></script>
+<script src="data/neuro.js"></script>
+<script src="data/psych.js"></script>
+<script src="data/auto.js"></script>
+<script src="data/quiz.js"></script>
+<script>
+{
+const SYSTEMS = [
+  ["auto","Autonomic & toxicology","#4338ca"],["cardio","Cardiovascular","#b3122e"],["endo","Endocrine","#a16207"],
+  ["gi","Gastrointestinal","#7c4a1e"],["heme","Heme / Onc","#86198f"],["msk","MSK, skin & rheum","#475569"],
+  ["neuro","Neuro & Special Senses","#1d4ed8"],["psych","Psychiatry","#6d28d9"],["renal","Renal","#0f766e"],
+  ["repro","Reproductive","#be185d"],["resp","Respiratory","#0e7490"],["micro","Antimicrobials","#3f6212"],["immuno","Immunology","#047857"]
+];
+const SYSCOLOR = Object.fromEntries(SYSTEMS.map(s=>[s[0],s[2]]));
+function mix(a, b, t){ const p = h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A = p(a), B = p(b);
+  return "#"+A.map((x,i)=>Math.round(x*(1-t)+B[i]*t).toString(16).padStart(2,"0")).join(""); }
+function applySysColor(){
+  const c = SYSCOLOR[sys] || "#b3122e", st = document.documentElement.style;
+  st.setProperty("--c", c); st.setProperty("--cl", mix(c,"#ffffff",.5));
+  st.setProperty("--cb", mix(c,"#ffffff",.91)); st.setProperty("--cbd", mix(c,"#141215",.8));
+  st.setProperty("--ce", mix(c,"#ffffff",.62)); st.setProperty("--ced", mix(c,"#141215",.5));
+}
+const SYSNAME = Object.fromEntries(SYSTEMS.map(s=>[s[0],s[1]]));
+const LOADED = window.SYS || {};
+const $ = (s,r=document)=>r.querySelector(s);
+const prefGet = k=>{try{return localStorage.getItem("s1p:"+k)}catch(e){return null}};
+const prefSet = (k,v)=>{try{localStorage.setItem("s1p:"+k,v)}catch(e){}};
+
+let sys = prefGet("sys"); if(!SYSNAME[sys]) sys = "cardio";
+
+/* ---------- merge loaded systems ---------- */
+const CARD={}, DX={}, LIST={}, CMP={};
+for (const k in LOADED){
+  const S = LOADED[k];
+  S.cards.forEach((c,i)=>CARD[c.id]={...c, sys:k, gname:(S.groups.find(g=>g.id===c.g)||{}).name, i});
+  S.dx.forEach((d,i)=>DX[d.id]={...d, sys:k, gname:(S.txGroups.find(g=>g.id===d.g)||{}).name, i});
+  S.lists.forEach(l=>LIST[l.id]={...l, sys:k});
+  S.compares.forEach(c=>CMP[c.id]={...c, sys:k});
+}
+/* group of an item inside system s: its own group at home; elsewhere alsoG[s] (if given) or the same group id */
+const gIn = (x,s) => x.sys===s ? x.g : ((x.alsoG||{})[s] || x.g);
+/* every system an item lives in; the one being viewed; its group name there; tags for the other systems */
+const homesOf = x => [x.sys, ...(x.also||[])].filter((s,i,a)=>a.indexOf(s)===i);
+const hereOf = x => homesOf(x).includes(sys) ? sys : x.sys;
+const grpName = (x, kind) => { const s = hereOf(x); return (((LOADED[s]||{})[kind]||[]).find(g=>g.id===gIn(x,s))||{}).name || x.gname || ""; };
+function alsoTags(x){
+  const others = homesOf(x).filter(s=>s!==hereOf(x) && SYSNAME[s]);
+  if (!others.length) return "";
+  return `<div class="tags">${others.map(s=>LOADED[s]
+    ? `<button type="button" class="tag go" data-switch="${s}" style="--c:${SYSCOLOR[s]}" title="Open this in ${esc(SYSNAME[s])}"><span class="dot"></span>Also in ${esc(SYSNAME[s])}</button>`
+    : `<span class="tag" style="--c:${SYSCOLOR[s]}"><span class="dot"></span>Also in ${esc(SYSNAME[s])} · soon</span>`).join("")}</div>`;
+}
+const cardsIn = s => Object.values(CARD).filter(c=>c.sys===s || (c.also||[]).includes(s));
+const dxIn = s => Object.values(DX).filter(d=>d.sys===s || (d.also||[]).includes(s));
+/* condition tree: a condition can sit under a parent condition as one of its types, complications or causes */
+const inSys = (x,s) => x.sys===s || (x.also||[]).includes(s);
+const KIDS = {};
+for (const d of Object.values(DX)) if (d.parent && DX[d.parent]) (KIDS[d.parent] = KIDS[d.parent] || []).push(d);
+const RELNAME = {type:"Types & settings", comp:"Complications", cause:"Causes", risk:"Precursors & risk factors"};
+const RELOF = {type:"Part of", comp:"A complication of", cause:"A cause of", risk:"A risk factor for"};
+const RELS = ["type","comp","cause","risk"];
+/* within one parent: types first, then complications, causes, risk factors — each keeping the group's own order */
+const byRel = ks => ks.map((k,i)=>[k,i]).sort((a,b)=>(RELS.indexOf(a[0].rel||"type")-RELS.indexOf(b[0].rel||"type"))||(a[1]-b[1])).map(x=>x[0]);
+/* under its parent, "Pneumonia — hospital-acquired" reads as just "Hospital-acquired" */
+const kidName = d => { const p = d.parent && DX[d.parent]; if (!p) return d.name; const pre = p.name + " — ";
+  return d.name.startsWith(pre) ? d.name.charAt(pre.length).toUpperCase() + d.name.slice(pre.length+1) : d.name; };
+/* it nests under its parent in system s only when the parent is in s too, in the same group */
+const nests = (d,s) => { const p = d.parent && DX[d.parent]; return !!p && inSys(p,s) && gIn(p,s)===gIn(d,s); };
+let openSet = new Set(); try { openSet = new Set(JSON.parse(prefGet("open")||"[]")); } catch(e){}
+
+/* ---------- text helpers ---------- */
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fmt(s){
+  s = String(s); let out = false;
+  if (s.endsWith(" !out")){ out = true; s = s.slice(0,-5); }
+  let h = esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  h = h.replace(/\{\{([\w-]+)(?:\|([^}]*))?\}\}/g,(m,id,l,off,str)=>`<a class="dl" href="#d-${id}">${l||autoLabel(id, /^(?:<b>)*$/.test(str.slice(0,off)))}</a>`);
+  h = h.replace(/\[\[([\w-]+)(?:\|([^\]]*))?\]\]/g,(m,id,l)=>id.startsWith("c-")
+    ? `<a class="xl" href="#${id}">${l||(CMP[id.slice(2)]?esc(CMP[id.slice(2)].title):id)}</a>`
+    : `<a class="xl" href="#x-${id}">${l||(DX[id]?esc(DX[id].name):id)}</a>`);
+  h = h.replace(/[↑↓→←↔]+/g, m=>`<span class="ar">${m}</span>`);
+  if (out) h += ` <span class="out" title="Not in FA, B&amp;B or Pathoma">outside source</span>`;
+  return h;
+}
+function autoLabel(id, atStart){
+  if (!CARD[id]) return id;
+  let t = CARD[id].title.split(" (")[0];
+  if (!atStart && /^[A-Z][a-z]/.test(t)) t = t[0].toLowerCase() + t.slice(1);
+  return esc(t);
+}
+const plain = s=>String(s).replace(/ !out$/,"").replace(/\*\*/g,"")
+  .replace(/\{\{([\w-]+)(?:\|([^}]*))?\}\}/g,(m,id,l)=>l||(CARD[id]?CARD[id].title.split(" (")[0]:id))
+  .replace(/\[\[([\w-]+)(?:\|([^\]]*))?\]\]/g,(m,id,l)=>l||(DX[id]?DX[id].name:id));
+const lc1 = t=>/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase()+t.slice(1) : t;
+const memText = c=>c.members.map((m,i)=>i?lc1(m[1]):m[1]).join(", ");
+function listSub(c){
+  const m = memText(c), t = c.title.toLowerCase(), ml = m.toLowerCase();
+  return c.members.length===1 && (t.includes(ml) || ml.includes(t.split(" (")[0])) ? c.members[0][0] : m;
+}
+const ul = a=>`<ul>${a.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;
+
+/* ---------- back-links: which diseases & lists mention a card ---------- */
+const USED={}, INLISTS={};
+for (const d of Object.values(DX)){
+  const txt = JSON.stringify(d.lines)+(d.tip||"");
+  for (const m of txt.matchAll(/\{\{([\w-]+)/g)){ (USED[m[1]] ||= new Set()).add(d.id); }
+}
+for (const c of Object.values(CARD)){
+  const names = new Set([c.title.split(" (")[0].split(" — ")[0].toLowerCase(), ...(c.alias||[]).map(a=>a.toLowerCase())]);
+  c.members.forEach(m=>m[1].split(/,\s*|\s\+\s/).forEach(n=>{n=n.trim().toLowerCase(); if(n.length>4) names.add(n)}));
+  for (const l of Object.values(LIST)){
+    const t = (l.title+" "+l.items.join(" ")).toLowerCase().replace(/\*\*/g,"");
+    for (const n of names){   // short names (eg "DEC", "levo") must stand alone, so they don't match inside other words
+      if (n.length>=8 ? t.includes(n) : new RegExp("(^|[^a-z0-9])"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(e?s)?(?![a-z0-9])").test(t)){ (INLISTS[c.id] ||= new Set()).add(l.id); break; } }
+  }
+}
+
+/* ---------- search index ---------- */
+const IDX=[];
+const greek = t=>t+" "+t.replace(/β/g,"beta ").replace(/α/g,"alpha ");
+for (const c of Object.values(CARD)) IDX.push({t:"Drug", title:c.title, sub:memText(c), href:"#d-"+c.id,
+  text:greek([c.title,memText(c),...["moa","use","ae","avoid","drugs","tox","tips"].flatMap(k=>c[k]||[])].map(plain).join(" ").toLowerCase())});
+for (const d of Object.values(DX)) IDX.push({t:"Treatment", title:d.name, sub:(d.parent&&DX[d.parent]?"↳ "+DX[d.parent].name+" · ":"")+plain(d.lines[0][2]), href:"#x-"+d.id,
+  text:greek([d.name,d.note||"",d.tip||"",...d.lines.map(l=>l[1]+" "+l[2])].map(plain).join(" ").toLowerCase())});
+for (const l of Object.values(LIST)) IDX.push({t:"List", title:l.title, sub:l.items.map(plain).join(", "), href:"#l-"+l.id,
+  text:greek([l.title,...l.items,l.tip||"",l.note||""].map(plain).join(" ").toLowerCase())});
+/* every string inside a map (labels, chips, notes) — skipping ids, tones and codes */
+const strs = o => typeof o==="string" ? [o] : Array.isArray(o) ? o.flatMap(strs)
+  : o && typeof o==="object" ? Object.entries(o).filter(([k])=>!["id","sys","type","tone","mg","v","out","map","maps","also","alsoG","src","max","l","r","w","g","tx","dx","at"].includes(k)).flatMap(([,v])=>strs(v)) : [];
+const isDg = c => c.map || (c.type && c.type!=="stairs" && c.type!=="bars");   // maps and diagram-type tables
+const cmpWords = c => isDg(c) ? strs(c) : c.type==="stairs" ? [...c.steps, ...(c.base||[]).slice(1)]
+  : c.type==="bars" ? [...c.cols.flat(), ...c.bars.map(x=>x[1]), ...(c.aside||[])] : [...c.cols, ...c.rows.flat()];
+const cmpSub = c => isDg(c) ? plain(c.cap||"") : c.type==="stairs" ? plain(c.steps[0])+" → "+plain(c.steps[c.steps.length-1])
+  : c.type==="bars" ? c.cols.map(h=>h[0]).join(" · ") : c.cols.filter(Boolean).join(" · ");
+for (const c of Object.values(CMP)) IDX.push({t:c.map?"Map":c.tx?"Treatment":"Compare", title:c.title, sub:cmpSub(c), href:(c.tx&&!c.map?"#t-":"#c-")+c.id,
+  text:greek([c.title,...cmpWords(c),c.note||""].map(String).map(plain).join(" ").toLowerCase())});
+function search(q){
+  const terms = q.toLowerCase().replace(/beta/g,"β").replace(/alpha/g,"α").split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  const notes = store.notes || {};
+  return IDX.map(e=>{
+    const nt = notes[e.href.slice(1)] || "", inText = terms.every(t=>e.text.includes(t));
+    if (!inText && !(nt && terms.every(t=>(e.text+" "+nt.toLowerCase()).includes(t)))) return null;
+    let sc = 0; const tl = e.title.toLowerCase(), sl = e.sub.toLowerCase();
+    terms.forEach(t=>{ if (tl.includes(t)) sc+=6; if (tl.startsWith(t)) sc+=3; if (sl.includes(t)) sc+=3; });
+    sc += {Drug:2,Treatment:1,Map:1,List:0,Compare:0}[e.t];
+    return inText ? {...e, sc} : {...e, sc:sc+1, sub:"My note: "+nt.replace(/\s+/g," ").trim()};
+  }).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,30);
+}
+
+/* ---------- flashcard progress store ---------- */
+const DAY = 864e5, IV = [0,1,3,7,14,30];
+let store = {v:1, ts:0, fc:{}};
+try { const raw = localStorage.getItem("s1p:progress"); if (raw){ const p = JSON.parse(raw); if (p && p.fc) store = p; } } catch(e){}
+let saveWhere = "device", dbRef = null, saving = false, again = false, saveT = 0;
+function saveLabel(){ return saveWhere==="account" ? "Progress saves to your account" : saveWhere==="device" ? "Progress saves on this device only" : "Progress is kept for this visit only"; }
+function save(){
+  try { localStorage.setItem("s1p:progress", JSON.stringify(store)); } catch(e){ if (saveWhere==="device") saveWhere = "visit"; }
+  clearTimeout(saveT); saveT = setTimeout(pushDb, 1200);
+}
+async function pushDb(){
+  if (!dbRef) return;
+  if (saving){ again = true; return; }
+  saving = true;
+  try { await dbRef.set(JSON.parse(JSON.stringify(store))); } catch(e){ if (e && (e.code==="invalid_argument"||e.code==="revoked")){ dbRef = null; saveWhere = "device"; updFoot(); } }
+  saving = false;
+  if (again){ again = false; pushDb(); }
+}
+async function initDb(){
+  try {
+    if (!(window.claude && window.claude.use)) return;
+    const [user, db] = await Promise.all([window.claude.use("user"), window.claude.use("db")]);
+    if (!user || !db) return;
+    const uid = await user.id(); if (!uid) return;
+    const ref = db.doc("data/users/"+uid+"/flashcards");
+    const snap = await Promise.race([ref.get(), new Promise((_,rej)=>setTimeout(()=>rej({code:"timeout"}),10000))]);
+    dbRef = ref; saveWhere = "account";
+    let took = false;
+    if (snap.exists){ const d = snap.data(); if (d && d.fc && (d.ts||0) > (store.ts||0)){ const mine = store.notes || {}, myQ = store.qz;
+      store = JSON.parse(JSON.stringify(d)); store.notes = {...mine, ...(store.notes||{})}; if (!store.qz && myQ) store.qz = myQ; took = true;
+      try{localStorage.setItem("s1p:progress",JSON.stringify(store))}catch(e){} } }
+    else if (store.ts) pushDb();
+    if (R.tab==="cards"){ session = null; render(); }
+    else if (took && !(document.activeElement && document.activeElement.matches("textarea"))) render();
+    else { updFoot(); document.querySelectorAll(".nst small").forEach(x=>x.textContent = noteWhere()); }
+  } catch(e){}
+}
+function updFoot(){ const f = $("#savewhere"); if (f) f.textContent = saveLabel(); }
+
+/* ---------- routing ---------- */
+let R = {tab:"pharm", sub:"drugs", id:null}, cameFrom = null, cameHash = null;
+function parse(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const r = {tab:"pharm", sub:"drugs", id:null};
+  if (h==="lists") r.sub="lists";
+  else if (h==="compare") r.sub="compare";
+  else if (h==="maps" || h==="pharm" || h==="") r.sub = hasMaps(sys) ? "maps" : "drugs";
+  else if (h==="drugs") r.sub="drugs";
+  else if (h==="tx"){ r.tab="tx"; r.sub="cond"; }
+  else if (h==="tx-glance"){ r.tab="tx"; r.sub="glance"; }
+  else if (h==="tips") r.sub="tips";
+  else if (h==="cards"){ r.tab="cards"; r.sub="fc"; }
+  else if (h==="quiz"){ r.tab="cards"; r.sub="quiz"; }
+  else if (h.startsWith("d-") && CARD[h.slice(2)]) r.id=h.slice(2);
+  else if (h.startsWith("x-") && DX[h.slice(2)]){ r.tab="tx"; r.sub="cond"; r.id=h.slice(2); }
+  else if (h.startsWith("l-") && LIST[h.slice(2)]){ r.sub="lists"; r.id=h.slice(2); }
+  else if (h.startsWith("c-") && CMP[h.slice(2)]){ const c = CMP[h.slice(2)]; if (c.tx && !c.map){ r.tab="tx"; r.sub="glance"; } else r.sub = c.map ? "maps" : "compare"; r.id=h.slice(2); }
+  else if (h.startsWith("t-") && CMP[h.slice(2)]){ r.tab="tx"; r.sub="glance"; r.id=h.slice(2); }
+  return r;
+}
+function setSys(s){
+  if (s===sys) return;
+  sys = s; prefSet("sys", s);
+  if (scope.kind==="topic") scope = {kind:"sys"};
+  if (scope.kind==="sys") session = null;                 // mixed, starred, missed and single-card decks keep going
+}
+
+/* ---------- views ---------- */
+function systemsBar(){
+  $("#systems").innerHTML = SYSTEMS.map(([id,name,c])=>{
+    const ready = !!LOADED[id];
+    return `<button type="button" data-sys="${id}" style="--c:${c}" class="${id===sys?"on":""} ${ready?"":"soon"}" aria-pressed="${id===sys}"><span class="dot"></span>${esc(name)}${ready?"":" <small>soon</small>"}</button>`;
+  }).join("");
+  $("#sysname").textContent = SYSNAME[sys];
+  const on = $("#systems .on"); if (on) on.scrollIntoView({block:"nearest", inline:"nearest"});
+}
+function notReady(what){
+  const shared = cardsIn(sys);
+  return `<div class="empty"><h2>${esc(SYSNAME[sys])} is coming next</h2>
+  <p>We're building one system at a time. ${esc(what)} for ${esc(SYSNAME[sys])} will appear here once we do it together.</p>
+  ${shared.length?`<p><b>Already written in other systems:</b></p><div class="chips">${shared.map(c=>`<a href="#d-${c.id}">${esc(c.title)} <small>· ${esc(SYSNAME[c.sys])}</small></a>`).join("")}</div>`:""}
+  <p style="margin-top:18px"><button class="btn" type="button" data-sys="cardio">Back to Cardiovascular</button></p></div>`;
+}
+function subNav(){
+  const m = hasMaps(sys);
+  return `<nav class="sub" aria-label="Pharmacology views">${[...(m?[["maps","Maps","maps"]]:[]),[m?"drugs":"pharm","Drugs","drugs"],["lists","Lists","lists"],["compare","Compare","compare"],["tips","Tips","tips"]]
+    .map(([h,l,s])=>`<a href="#${h}" class="${R.sub===s?"on":""}">${l}</a>`).join("")}</nav>`;
+}
+/* items of one group in the current system, in the group's "order" (unlisted items keep their place at the end) */
+function inOrder(xs, g){
+  if (g.order) xs.sort((a,b)=>{ const i = x=>{ const k = g.order.indexOf(x.id); return k<0 ? 99 : k; }; return i(a)-i(b); });
+  return xs;
+}
+function groupCards(g){ return inOrder(cardsIn(sys).filter(c=>gIn(c,sys)===g.id), g); }
+function groupDx(g){ return inOrder(dxIn(sys).filter(d=>gIn(d,sys)===g.id), g); }
+function drugList(){
+  const S = LOADED[sys];
+  return S.groups.map(g=>{
+    const cs = groupCards(g); if (!cs.length) return "";
+    return `<h3 class="gh">${esc(g.name)}</h3>`+cs.map(c=>`<a class="item ${R.id===c.id?"on":""}" href="#d-${c.id}"><b>${esc(c.title)}${noteMark("d-"+c.id)}</b><span>${esc(listSub(c))}</span></a>`).join("");
+  }).join("");
+}
+function sec(title, arr, cls=""){ return arr && arr.length ? `<section class="sec ${cls}"><h2>${title}</h2>${ul(arr)}</section>` : ""; }
+function prevNext(list, i, pre, label){
+  const p = list[i-1], n = list[i+1];
+  return `<nav class="pn">${p?`<a href="#${pre}${p.id}"><small>← Previous</small>${esc(label(p))}</a>`:""}${n?`<a class="nx" href="#${pre}${n.id}"><small>Next →</small>${esc(label(n))}</a>`:""}</nav>`;
+}
+/* share links: the artifact's claude.ai address + the card's own #hash */
+const SHARE = location.origin + location.pathname.replace(/index\.html$/, "");
+const LINKSVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const copyBtn = h => `<button class="cpy" type="button" data-copy="${h}" title="Copy a link to this">${LINKSVG}<span>Copy link</span></button>`;
+/* personal notes on drug and condition cards: kept in the progress store (store.notes["d-id" | "x-id"]) */
+const NOTESVG = `<svg class="nmk" viewBox="0 0 24 24" role="img" aria-label="has your note"><title>Has your note</title><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const noteOf = ref => (store.notes && store.notes[ref]) || "";
+const noteMark = ref => noteOf(ref).trim() ? NOTESVG : "";
+const noteWhere = () => saveWhere==="account" ? "Saves to your account" : saveWhere==="device" ? "Saves on this device" : "Kept for this visit only";
+const noteAdd = ref => `<button class="link nadd" type="button" data-nadd="${ref}">+ Add a note</button>`;
+const noteArea = (ref, t) => `<textarea class="nta" data-nref="${ref}" rows="3" maxlength="2000" placeholder="Your own mnemonic, a question you missed, a page to revisit…" aria-label="My notes">${esc(t)}</textarea><p class="nst"><span aria-live="polite"></span><small>${noteWhere()}</small></p>`;
+const noteSec = ref => `<section class="sec mynote"><h2>My notes</h2><div class="nbox" data-nbox="${ref}">${noteOf(ref).trim() ? noteArea(ref, noteOf(ref)) : noteAdd(ref)}</div></section>`;
+function drugCard(c){
+  const order = LOADED[sys].groups.flatMap(groupCards);
+  const i = order.findIndex(x=>x.id===c.id);
+  const used = [...(USED[c.id]||[])].map(id=>DX[id]);
+  const lists = [...(INLISTS[c.id]||[])].map(id=>LIST[id]);
+  return `<article class="card">
+    <button class="back" type="button" data-back="${hasMaps(sys)?"#drugs":"#pharm"}">← All drugs</button>${cameFrom && CMP[cameFrom] && hasId(CMP[cameFrom], c.id)
+      ? ` <button class="back tomap" type="button" data-back="${esc(cameHash && cameHash.length>1 ? cameHash : "#c-"+cameFrom)}" style="margin-left:14px">← Back to the ${CMP[cameFrom].map?"map":CMP[cameFrom].type==="algo"?"flowchart":"diagram"}</button>` : ""}
+    <div class="crumbrow"><p class="crumb">${esc(SYSNAME[hereOf(c)])} · ${esc(grpName(c,"groups"))}</p>${copyBtn("d-"+c.id)}</div>
+    <h1>${esc(c.title)}</h1>
+    ${alsoTags(c)}
+    <div class="members">${c.members.map(m=>`<div class="mem"><span>${esc(m[0])}</span><div>${esc(m[1])}</div></div>`).join("")}</div>
+    ${c.lip?`<div class="lip"><span><b>LDL</b>${fmt(c.lip[0])}</span><span><b>HDL</b>${fmt(c.lip[1])}</span><span><b>TG</b>${fmt(c.lip[2])}</span></div>`:""}
+    ${coverStrip(c)}
+    ${sec("Mechanism", c.moa)}${sec("Indications", c.use)}${sec("Adverse effects", c.ae)}
+    ${sec("Contraindications &amp; interactions", c.avoid, "av")}${sec("Resistance", c.res)}${sec("Drug-specific", c.drugs)}${sec("Toxicity &amp; antidote", c.tox)}
+    ${c.tips?`<aside class="tips"><h2>Memory tips</h2>${ul(c.tips)}</aside>`:""}
+    ${noteSec("d-"+c.id)}
+    ${cardMaps(c)}
+    ${used.length?`<section class="sec"><h2>Used in</h2><div class="chips">${used.map(d=>`<a href="#x-${d.id}">${esc(d.name)}</a>`).join("")}</div></section>`:""}
+    ${lists.length?`<section class="sec"><h2>Appears in lists</h2><div class="chips">${lists.map(l=>`<a href="#l-${l.id}">${esc(l.title)}</a>`).join("")}</div></section>`:""}
+    ${studyBtn("d-"+c.id)}
+    <p class="src">Sources: ${esc(c.src||"")}</p>
+    ${prevNext(order, i, "d-", x=>x.title)}
+  </article>`;
+}
+/* one group's conditions in tree order: each top-level condition followed by its subsections */
+function groupTree(g){
+  const ds = groupDx(g), out = [];
+  const walk = (d, depth) => { out.push({d, depth}); byRel(ds.filter(k=>k.parent===d.id && nests(k,sys))).forEach(k=>walk(k, depth+1)); };
+  ds.filter(d=>!nests(d,sys)).forEach(d=>walk(d, 0));
+  return out;
+}
+function txOrder(){ return LOADED[sys].txGroups.flatMap(g=>groupTree(g).map(x=>x.d)); }
+const CHEV = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function txList(){
+  const S = LOADED[sys], anc = new Set();
+  for (let d = DX[R.id]; d && d.parent && DX[d.parent]; d = DX[d.parent]) anc.add(d.parent);   // keep the open item's parents open
+  const row = (d, ds) => {
+    const item = `<a class="item ${R.id===d.id?"on":""}" href="#x-${d.id}"><b>${esc(nests(d,sys) ? kidName(d) : d.name)}${noteMark("x-"+d.id)}</b><span>${esc(plain(d.lines[0][2]))}</span></a>`;
+    const kids = byRel(ds.filter(k=>k.parent===d.id && nests(k,sys)));
+    if (!kids.length) return item;
+    const open = openSet.has(d.id) || anc.has(d.id);
+    return `<div class="tnode${open?" open":""}"><div class="trow">${item}<button type="button" class="tog" data-tog="${d.id}" aria-expanded="${open}" aria-label="${open?"Hide":"Show"} the ${kids.length} subsections of ${esc(d.name)}" title="${kids.length} subsections">${kids.length}${CHEV}</button></div><div class="kids">${kids.map(k=>row(k, ds)).join("")}</div></div>`;
+  };
+  return S.txGroups.map(g=>{
+    const ds = groupDx(g); if (!ds.length) return "";
+    return `<h3 class="gh">${esc(g.name)}</h3>`+ds.filter(d=>!nests(d,sys)).map(d=>row(d, ds)).join("");
+  }).join("");
+}
+function txNav(){
+  const n = LOADED[sys] ? dxIn(sys).length : 0;
+  return `<nav class="sub" aria-label="Treatment views">${[["tx","By condition","cond"],["tx-glance","At a glance","glance"]]
+    .map(([h,l,s])=>`<a href="#${h}" class="${R.sub===s?"on":""}">${l}</a>`).join("")}${n?`<span class="count">${n} conditions</span>`:""}</nav>`;
+}
+function glanceView(){
+  const S = LOADED[sys];
+  const generic = /^(First line|Use|Treat|First|Preferred|Avoid)$/;
+  const firstOf = d=>{ const f = d.lines.filter(l=>l[0]==="first"); return f.length ? f : d.lines.filter(l=>l[0]!=="avoid" && l[0]!=="note").slice(0,1); };
+  const cell = arr=>arr.map(l=>`<div>${arr.length>1 || !generic.test(l[1]) ? `<small>${esc(l[1])}:</small> ` : ""}${fmt(l[2])}</div>`).join("");
+  const tc = txCmps(), inG = g => tc.filter(c=>gIn(c,sys)===g.id);
+  const known = new Set(S.txGroups.map(g=>g.id)), loose = tc.filter(c=>!known.has(gIn(c,sys)));
+  const groups = [...S.txGroups, ...(loose.length ? [{id:"_more", name:"More"}] : [])], items = g => g.id==="_more" ? loose : inG(g);
+  const nav = tc.length ? `<nav class="jump mj txj" aria-label="Algorithms, ladders and tables">${groups.map(g=>{ const xs = items(g); return xs.length ? `<div><b>${esc(g.name)}</b>${xs.map(c=>`<a href="#t-${c.id}"><span class="tkd">${txKind(c)}</span>${esc(c.short||c.title)}</a>`).join("")}</div>` : ""; }).join("")}</nav>` : "";
+  return `<p class="note">The first move for every condition, with each topic's treatment algorithms, ladders and disease tables underneath. Tap a condition for its full treatment ladder.</p>${nav}` + groups.map(g=>{
+    const ds = g.id==="_more" ? [] : groupTree(g), xs = items(g); if (!ds.length && !xs.length) return "";
+    return `<section class="glance"><h3 class="gh">${esc(g.name)}</h3>${ds.length ? `<table class="gl"><thead><tr><th scope="col">Condition</th><th scope="col">Use</th><th scope="col">Avoid</th></tr></thead><tbody>${ds.map(({d,depth})=>{
+      const av = d.lines.filter(l=>l[0]==="avoid");
+      return `<tr${depth?` class="d${Math.min(depth,2)}"`:""}><th scope="row">${depth?`<span class="subar" aria-hidden="true">↳</span>`:""}<a class="xl" href="#x-${d.id}">${esc(depth ? kidName(d) : d.name)}</a></th><td data-l="Use">${cell(firstOf(d))}</td><td data-l="Avoid" class="${av.length?"":"none"}">${av.length?cell(av):"—"}</td></tr>`;
+    }).join("")}</tbody></table>` : ""}${xs.map(txBox).join("")}</section>`;
+  }).join("");
+}
+const txCmps = () => homeFirst(Object.values(CMP).filter(c=>c.tx && (c.sys===sys || (c.also||[]).includes(sys))));
+const txKind = c => c.type==="algo" ? "Algorithm" : c.type==="stairs" ? "Ladder" : c.type==="bars" ? "By severity" : c.map ? "Map" : "Table";
+function txBox(c){
+  return `<section class="cmp txc" id="t-${c.id}"><p class="txk">${txKind(c)}</p><div class="boxhead"><h3>${esc(c.title)}</h3>${copyBtn("t-"+c.id)}</div>${alsoTags(c)}${c.cap && (c.type==="algo" || c.map) ? `<p class="mcap">${fmt(c.cap)}</p>` : ""}
+    ${cmpBody(c)}
+    ${cmpFoot(c)}</section>`;
+}
+/* disease tables and algorithms that name this condition (other than the one drawn on its page) */
+const relTx = d => Object.values(CMP).filter(c=>c.tx && c.id!==d.diagram && ((c.dx||[]).includes(d.id) || new RegExp("\\[\\["+d.id+"[|\\]]").test(JSON.stringify(c))));
+/* "A complication of Cirrhosis" under the title, linking up to the parent */
+function parentLine(d){
+  const p = d.parent && DX[d.parent]; if (!p) return "";
+  return `<p class="parentof">${RELOF[d.rel||"type"]} <a class="xl" href="#x-${p.id}">${esc(p.name)}</a>${inSys(p, hereOf(d)) ? "" : ` <small>· ${esc(SYSNAME[p.sys])}</small>`}</p>`;
+}
+/* the parent's subsections near the bottom of its card, split into types, complications and causes */
+function kidsSec(d){
+  const ks = (KIDS[d.id]||[]).slice(); if (!ks.length) return "";
+  const ord = txOrder().map(x=>x.id), at = x => { const k = ord.indexOf(x.id); return k<0 ? 999 : k; };
+  ks.sort((a,b)=>at(a)-at(b));
+  const by = {}; ks.forEach(k=>(by[k.rel||"type"] = by[k.rel||"type"] || []).push(k));
+  return `<section class="sec subs"><h2>Subsections</h2><div>${RELS.filter(r=>by[r]).map(r=>`<h3>${RELNAME[r]}</h3><div class="sublist">${by[r].map(k=>{
+    const n = (KIDS[k.id]||[]).length;
+    return `<a class="item" href="#x-${k.id}"><b>${esc(kidName(k))}${inSys(k, sys) ? "" : ` <small>· ${esc(SYSNAME[k.sys])}</small>`}</b><span>${esc(plain(k.lines[0][2]))}</span>${n?`<em>+ ${n} subsection${n>1?"s":""} of its own</em>`:""}</a>`;
+  }).join("")}</div>`).join("")}</div></section>`;
+}
+/* "Study these flashcards" — a session with only this card's flashcards (a condition also brings its subsections') */
+function studyBtn(ref){
+  const r = refsOf(ref), n = ALLF.filter(f=>r.has(f[5])).length;
+  return n ? `<section class="sec"><h2>Flashcards</h2><div><button class="btn" type="button" data-study="${ref}">Study ${n===1 ? "its flashcard" : "these "+n+" flashcards"}</button></div></section>` : "";
+}
+function dxCard(d){
+  const order = txOrder();
+  const i = order.findIndex(x=>x.id===d.id);
+  return `<article class="card">
+    <button class="back" type="button" data-back="#tx">← All conditions</button>
+    <div class="crumbrow"><p class="crumb">${esc(SYSNAME[hereOf(d)])} · ${esc(grpName(d,"txGroups"))}</p>${copyBtn("x-"+d.id)}</div>
+    <h1>${esc(d.name)}</h1>
+    ${parentLine(d)}
+    ${alsoTags(d)}
+    ${d.note?`<p class="note">${fmt(d.note)}</p>`:""}
+    ${d.diagram && CMP[d.diagram] ? (CMP[d.diagram].type==="algo"
+      ? `<h2 class="dgh">${esc(CMP[d.diagram].title)}</h2>${CMP[d.diagram].cap?`<p class="note">${fmt(CMP[d.diagram].cap)}</p>`:""}${diagram(CMP[d.diagram], null, {at:d.id})}`
+      : `<h2 class="dgh">${esc(CMP[d.diagram].cap||CMP[d.diagram].title)}</h2>${diagram(CMP[d.diagram])}`) : ""}
+    <ol class="ladder">${d.lines.map(([k,l,t])=>`<li class="k-${k}"><span class="lab">${esc(l)}</span><div>${fmt(t)}</div></li>`).join("")}</ol>
+    ${d.tip?`<aside class="tips"><h2>Memory tip</h2><div>${fmt(d.tip)}</div></aside>`:""}
+    ${noteSec("x-"+d.id)}
+    ${kidsSec(d)}
+    ${((rel)=>rel.length?`<section class="sec"><h2>Side by side</h2><div class="chips">${rel.map(c=>`<a href="#t-${c.id}">${esc(c.title)}</a>`).join("")}</div></section>`:"")(relTx(d))}
+    ${studyBtn("x-"+d.id)}
+    <p class="src">Sources: ${esc(d.src||"")}</p>
+    ${prevNext(order, i, "x-", x=>x.name)}
+  </article>`;
+}
+/* this system's own lists and tables first, then the ones shared from other systems */
+const homeFirst = xs => xs.sort((a,b)=>(a.sys===sys?0:1)-(b.sys===sys?0:1));
+function listsView(){
+  const ls = homeFirst(Object.values(LIST).filter(l=>l.sys===sys || (l.also||[]).includes(sys)));
+  return `<p class="note">Drug lists that cross systems — the classic "which drugs cause…" questions.</p><div class="lgrid">${ls.map(l=>`<section class="lbox" id="l-${l.id}">
+    <div class="boxhead"><h3>${esc(l.title)}</h3>${copyBtn("l-"+l.id)}</div>${alsoTags(l)}${ul(l.items)}${l.tip?`<p><span class="tipl">${fmt(l.tip)}</span></p>`:""}${l.note?`<p>${fmt(l.note)}</p>`:""}
+    <p style="font-size:13px">Sources: ${esc(l.src)}</p></section>`).join("")}</div>`;
+}
+/* ---------- step-up diagrams & antimicrobial maps ---------- */
+const CHIPRE = /^\{\{([\w-]+)(?:\|([^}]*))?\}\}([\s\S]*)$/;
+function hasId(o, id){ return !!id && new RegExp("\\{\\{"+id+"[|}]").test(JSON.stringify(o)); }
+function hasMaps(s){ return !!LOADED[s] && Object.values(CMP).some(c=>c.map && (c.sys===s || (c.also||[]).includes(s))); }
+const tn = t => t ? ` tn-${t}` : "";
+/* a drug chip: {{cardId|Label}} plus optional trailing note → a link; anything else → a plain (dashed) chip */
+function chip(x, here, tail=""){
+  const m = String(x).match(CHIPRE);
+  if (m && CARD[m[1]]) return `<a class="ch${m[1]===here?" here":""}" href="#d-${m[1]}">${m[2]?esc(m[2]):autoLabel(m[1],true)}${m[3]&&m[3].trim()?`<small>${fmt(m[3])}</small>`:""}${tail}</a>`;
+  return `<span class="ch nl">${fmt(x)}${tail}</span>`;
+}
+const chips = (a, here) => a && a.length ? `<div class="chs">${a.map(x=>chip(x, here)).join("")}</div>` : "";
+const badges = a => a && a.length ? `<div class="bdgs">${a.map(([t,x])=>`<span class="bdg${tn(t)}">${fmt(x)}</span>`).join("")}</div>` : "";
+const chipKey = x => { const m = String(x).match(CHIPRE); return (m ? (m[2]||m[1]) : plain(x)).toLowerCase().trim(); };
+function diagram(c, here, opt={}){
+  const dk = t=>mix(SYSCOLOR[sys]||SYSCOLOR[c.sys]||"#b3122e","#0b0b0b",t), cols = n=>`grid-template-columns:repeat(${n},minmax(0,1fr))`;
+  const wrap = (inner, cls) => `<div class="dg dgm ${cls}${tn(c.tone)}" data-map="${c.id}">${inner}${c.legend&&!opt.only?`<p class="dgleg">${fmt(c.legend)}</p>`:""}</div>`;
+  if (c.type==="stairs"){
+    const n = c.steps.length, b = c.base;
+    return `<div class="dg"><ol class="stairs${c.labels?" slab":""}" style="${cols(n)};--n:${n}" aria-label="${esc(c.title)}">${c.steps.map((x,i)=>`<li style="--i:${i};--s:${dk(i*.055)}"><b>${esc((c.labels||[])[i]||"Step "+(i+1))}</b><span>${fmt(x)}</span></li>`).join("")}</ol>
+      ${b?`<div class="dgbase" style="${cols(n)}"><div style="grid-column:${b[0]} / -1;--s:${dk(.42)}"><b>${esc(b[1])}</b><span>${fmt(b[2])}</span></div></div>`:""}</div>`;
+  }
+  if (c.type==="bars"){
+    const n = c.cols.length;
+    return `<div class="dg"><div class="sev" style="${cols(n)}">
+      ${c.cols.map((h,i)=>`<div class="hd"><b>${esc(h[0])}</b><span>${String(h[1]).length>14 ? esc(h[1]) : ((w)=>esc(w[0])+(w.length>1?` <span class="nw">${esc(w.slice(1).join(" "))}</span>`:""))(String(h[1]).split(" "))}</span><span class="meter" aria-hidden="true">${c.cols.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</span></div>`).join("")}
+      ${c.bars.map(([f,t],j)=>`<div class="sevbar" style="--from:${f};--s:${dk(j*.08)}"><span class="vh">${f===1?"All stages":"From "+esc(c.cols[f-1][0])+(c.unit?" "+esc(c.unit):"")+" on"}: </span>${fmt(t)}</div>`).join("")}
+    </div>${c.aside?`<p class="dgaside"><b>${esc(c.aside[0])}</b>${fmt(c.aside[1])}</p>`:""}</div>`;
+  }
+  if (c.type==="cell"){        // nested layers: wall → membrane → what's inside
+    const zone = (z, cls) => `<div class="${cls}${tn(z.tone)}${hasId(z,here)?" has":""}"><h4>${fmt(z.label)}</h4>${z.sub?`<p>${fmt(z.sub)}</p>`:""}${chips(z.chips, here)}${z.note?`<p class="zn">${fmt(z.note)}</p>`:""}</div>`;
+    const layer = (L, cls, inner) => `<div class="${cls}"><div class="clab"><b>${esc(L.label)}</b>${L.sub?`<span>${fmt(L.sub)}</span>`:""}</div>${L.zones&&L.zones.length?`<div class="czones">${L.zones.map(z=>zone(z,"cz")).join("")}</div>`:""}${inner||""}</div>`;
+    const parts = c.parts && c.parts.length ? `<div class="cin">${c.parts.map(p=>zone(p,"cp")).join("")}</div>` : "";
+    return wrap(layer(c.wall, "cw", c.memb ? layer(c.memb, "cm", parts) : parts), "cellmap");
+  }
+  if (c.type==="tree"){        // family tree: root → families → members
+    const node = k => `<li class="ts${hasId(k,here)?" has":""}"><b>${fmt(k.label)}</b>${k.sub?`<span>${fmt(k.sub)}</span>`:""}${chips(k.chips,here)}${badges(k.badges)}${k.note?`<p>${fmt(k.note)}</p>`:""}</li>`;
+    const fam = k => `<li class="tk${tn(k.tone)}"><div class="tf"><b>${fmt(k.label)}</b>${k.sub?`<span>${fmt(k.sub)}</span>`:""}${chips(k.chips,here)}</div>${k.kids&&k.kids.length?`<ul class="tsub">${k.kids.map(node).join("")}</ul>`:""}${k.note?`<p class="tnote">${fmt(k.note)}</p>`:""}</li>`;
+    const a = c.aside;
+    return wrap(`<div class="troot"><b>${fmt(c.root.label)}</b>${c.root.sub?`<span>${fmt(c.root.sub)}</span>`:""}</div>
+      <ul class="tkids" style="grid-template-columns:${c.cols||`repeat(${c.kids.length},minmax(0,1fr))`}">${c.kids.map(fam).join("")}</ul>
+      ${a?`<div class="tside${tn(a.tone)}${hasId(a,here)?" has":""}"><b>${fmt(a.label)}</b>${a.text?`<p>${fmt(a.text)}</p>`:""}${chips(a.chips,here)}</div>`:""}`, "tree");
+  }
+  if (c.type==="butterfly"){   // gram ⊕ reach to the left, gram ⊝ reach to the right
+    const mx = c.max||4, bar = (v, side) => `<div class="bfb ${side}" role="img" aria-label="${esc(side==="l"?c.left:c.right)}: ${v} of ${mx}">${Array.from({length:mx},(_,i)=>`<i class="${i<v?"on":""}"></i>`).join("")}</div>`;
+    return wrap(`<div class="bfr bfhead" aria-hidden="true"><span class="bfh l">◀ ${esc(c.left)}</span><span class="bfh r">${esc(c.right)} ▶</span></div>`
+      + c.rows.map(r=>`<div class="bfr${hasId(r,here)?" has":""}">${bar(r.l,"l")}<div class="bfc"><b>${fmt(r.label)}</b>${chips(r.chips,here)}${badges(r.badges)}</div>${bar(r.r,"r")}</div>`).join(""), "bfly");
+  }
+  if (c.type==="grid"){        // spectrum heat map; tap a column to keep only the drugs that cover it
+    const K = c.cols, only = opt.only, word = ["not covered","some","covered"];
+    const row = r => `<tr data-v="${r.v}"${hasId(r,here)?' class="has"':""}><th scope="row">${chip(r.d, here)}${r.note&&!only?`<small>${fmt(r.note)}</small>`:""}</th>${K.map((k,i)=>`<td class="${tn(k[1]).trim()}"><i class="v${r.v[i]}"></i><span class="vh">${esc(k[0])}: ${word[+r.v[i]]}</span>${(r.out||[]).includes(i)?'<sup title="Not stated in FA or B&amp;B">†</sup>':""}</td>`).join("")}</tr>`;
+    const body = only ? only.map(row).join("") : c.groups.map(g=>`<tr class="sg"><th colspan="${K.length+1}" scope="colgroup">${esc(g.label)}</th></tr>${g.rows.map(row).join("")}`).join("");
+    return wrap(`${only?"":`<p class="gsum" aria-live="polite"></p>`}<div class="gscroll"><table class="spec"><colgroup><col class="lc">${K.map(()=>"<col>").join("")}</colgroup>
+      <thead><tr><th class="gc" scope="col"><span class="vh">Drug</span></th>${K.map((k,i)=>`<th scope="col" class="${tn(k[1]).trim()}"><button type="button" data-hlcol="${i}" aria-pressed="false" ${only?"disabled":""}><span>${esc(k[0])}</span></button></th>`).join("")}</tr></thead>
+      <tbody>${body}</tbody></table></div>
+      <p class="gkey"><span><i class="v2"></i>covered</span><span><i class="v1"></i>some / partial</span><span><i class="v0"></i>not covered, or not what it's used for</span>${JSON.stringify(only||c.groups).includes('"out"')?`<span>† not stated in FA/B&amp;B (added, certain)</span>`:""}</p>`, "gridm");
+  }
+  if (c.type==="clubs"){       // a drug in more than one club gets coloured dots for the other clubs
+    const memb = c.clubs.map(cl=>new Set((cl.chips||[]).map(chipKey)));
+    return wrap(`<div class="clubs">${c.clubs.map((cl,i)=>`<section class="club${tn(cl.tone)}${hasId(cl,here)?" has":""}"><h4>${fmt(cl.label)}</h4>${cl.sub?`<p>${fmt(cl.sub)}</p>`:""}<div class="chs">${(cl.chips||[]).map(x=>{
+        const o = c.dots===false ? [] : c.clubs.filter((_,j)=>j!==i && memb[j].has(chipKey(x)));
+        return chip(x, here, o.length ? `<span class="dots" title="Also in: ${esc(o.map(z=>plain(z.label)).join(", "))}">${o.map(z=>`<i class="${tn(z.tone).trim()}"></i>`).join("")}<span class="vh">also in ${esc(o.map(z=>plain(z.label)).join(", "))}</span></span>` : "");
+      }).join("")}</div>${cl.note?`<p class="cln">${fmt(cl.note)}</p>`:""}</section>`).join("")}</div>`, "clubsw");
+  }
+  if (c.type==="flow"){        // pathway: nodes (substrates/stages) and arrows (enzymes); blockers on the right
+    const fx = s => (s.block&&s.block.length?`<span class="fxl">${esc(s.bl||"Blocked by")}</span>${s.block.map(x=>chip(x,here).replace('class="ch','class="ch b')).join("")}`:"")
+      + (s.use&&s.use.length?`<span class="fxl u">${esc(s.ul||"Acts here")}</span>${s.use.map(x=>chip(x,here)).join("")}`:"") + (s.note?`<span class="fxn">${fmt(s.note)}</span>`:"");
+    const out = []; let prev = false;
+    for (const s of c.steps){
+      if (s.n!==undefined){
+        if (prev) out.push(`<li><div class="fac"><span class="arr" aria-hidden="true">↓</span></div><div class="fx"></div></li>`);
+        out.push(`<li${hasId(s,here)?' class="has"':""}><div class="fn${tn(s.tone)}"><b>${fmt(s.n)}</b>${s.sub?`<span>${fmt(s.sub)}</span>`:""}</div><div class="fx">${fx(s)}</div></li>`); prev = true;
+      } else { out.push(`<li${hasId(s,here)?' class="has"':""}><div class="fac"><span class="arr" aria-hidden="true">↓</span>${s.e?`<span class="fe">${fmt(s.e)}</span>`:""}</div><div class="fx">${fx(s)}</div></li>`); prev = false; }
+    }
+    return wrap(`<ol class="flow">${out.join("")}</ol>${c.side?`<p class="dgaside"><b>${esc(c.side[0])}</b>${fmt(c.side[1])}</p>`:""}`, "flowm");
+  }
+  if (c.type==="algo"){        // treatment flowchart: start → steps → decision splitting into branches; side exits; "you are here" on a condition page
+    const yah = n => !!opt.at && (n.at||[]).includes(opt.at);
+    const side = sd => sd ? `<div class="aside2${tn(sd[2])}"><span class="sarr" aria-hidden="true">→</span><div><b>${fmt(sd[0])}</b> ${fmt(sd[1])}</div></div>` : "";
+    const arrow = via => `<li class="aa"><div class="aaw"><span class="arr" aria-hidden="true">↓</span>${via?`<span class="av">${fmt(via)}</span>`:""}</div></li>`;
+    const seq = (steps, inBr) => `<ol class="al">${steps.map((n,i)=>(i||inBr ? arrow(n.via) : "")+node(n)).join("")}</ol>`;
+    const node = n => {
+      const h = yah(n), badge = h ? `<span class="yah">This condition</span>` : "";
+      if (n.q!==undefined){
+        const br = n.br||[];
+        return `<li class="an aq${h?" here":""}"><div class="ab ab-q">${badge}<b><span class="qm" aria-hidden="true">?</span>${fmt(n.q)}</b>${n.sub?`<span class="as">${fmt(n.sub)}</span>`:""}</div>${side(n.side)}
+          <div class="abr" style="--n:${br.length}">${br.map(b=>`<div class="abc"><span class="abl">${fmt(b.lab)}</span>${(b.steps||[]).length ? seq(b.steps, true) : ""}</div>`).join("")}</div></li>`;
+      }
+      const k = n.s!==undefined ? "s" : n.e!==undefined ? "e" : n.warn!==undefined ? "w" : "a";
+      const t = k==="s" ? n.s : k==="e" ? n.e : k==="w" ? n.warn : n.a;
+      return `<li class="an${h?" here":""}"><div class="ab ab-${k}${tn(n.tone)}">${badge}<b>${k==="w"?`<span class="wm" aria-hidden="true">!</span>`:""}${fmt(t)}</b>${chips(n.chips)}${n.sub?`<span class="as">${fmt(n.sub)}</span>`:""}</div>${side(n.side)}</li>`;
+    };
+    return wrap(seq(c.steps, false), "algo"+(c.steps.some(n=>n.side) ? " sd" : ""));
+  }
+  return "";
+}
+/* maps on a drug card: a coverage strip from the spectrum grid, the curated "you are here" maps, then links to the rest */
+function coverStrip(c){
+  return Object.values(CMP).filter(m=>m.map && m.type==="grid").map(g=>{
+    const rows = g.groups.flatMap(x=>x.rows).filter(r=>hasId({d:r.d}, c.id));
+    return rows.length ? `<section class="onmap"><h2 class="dgh">Coverage at a glance <a class="dgmore" href="#c-${g.id}">Full spectrum map →</a></h2>${diagram(g, c.id, {only:rows})}</section>` : "";
+  }).join("");
+}
+function cardMaps(c){
+  const all = Object.values(CMP).filter(m=>m.map && m.type!=="grid" && hasId(m, c.id));
+  if (!all.length) return "";
+  const cur = (c.maps||[]).filter(id=>CMP[id] && CMP[id].map);
+  const rest = all.filter(m=>!cur.includes(m.id));
+  return cur.map(id=>`<section class="onmap"><h2 class="dgh">On the map · ${esc(CMP[id].short||CMP[id].title)} <a class="dgmore" href="#c-${id}">Open in Maps →</a></h2>${diagram(CMP[id], c.id)}</section>`).join("")
+    + (rest.length ? `<section class="sec"><h2>Also on</h2><div class="chips">${rest.map(m=>`<a href="#c-${m.id}">${esc(m.title)}</a>`).join("")}</div></section>` : "");
+}
+function cmpBody(c){
+  return c.type ? diagram(c) : `<div class="scroll"><table><thead><tr>${c.cols.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${c.rows.map(r=>`<tr><th scope="row">${fmt(r[0])}</th>${r.slice(1).map(x=>`<td>${fmt(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const cmpFoot = c => `${c.note?`<p>${fmt(c.note)}</p>`:""}${c.tip?`<p><span class="tipl">${fmt(c.tip)}</span></p>`:""}<p style="font-size:13px">Sources: ${esc(c.src)}</p>`;
+/* drug-vs-drug tables live in Pharmacology → Compare; disease ladders, algorithms and tables (tx) live in Treatment → At a glance */
+function compareView(){
+  const cs = homeFirst(Object.values(CMP).filter(c=>!c.map && !c.tx && (c.sys===sys || (c.also||[]).includes(sys))));
+  if (!cs.length) return `<p class="note">No drug comparison tables here yet — disease tables and treatment ladders are under <a href="#tx-glance">Treatment → At a glance</a>.</p>`;
+  return `<p class="note">Drug-vs-drug tables. Disease tables, treatment ladders and algorithms are under <a href="#tx-glance">Treatment → At a glance</a>.</p><nav class="jump" aria-label="Tables">${cs.map(c=>`<a href="#c-${c.id}">${esc(c.title)}</a>`).join("")}</nav>`+cs.map(c=>`<section class="cmp" id="c-${c.id}">
+    <div class="boxhead"><h3>${esc(c.title)}</h3>${copyBtn("c-"+c.id)}</div>${alsoTags(c)}
+    ${cmpBody(c)}
+    ${cmpFoot(c)}</section>`).join("");
+}
+
+function mapsView(){
+  const S = LOADED[sys], ms = homeFirst(Object.values(CMP).filter(c=>c.map && (c.sys===sys || (c.also||[]).includes(sys))));
+  const groups = S.mapGroups || [{id:"all", name:"Maps"}], inG = g => ms.filter(m=>(m.mg||"all")===g.id);
+  return `${S.mapIntro?`<p class="note">${fmt(S.mapIntro)}</p>`:""}
+  <nav class="jump mj" aria-label="Maps">${groups.map(g=>{ const xs = inG(g); return xs.length ? `<div><b>${esc(g.name)}</b>${xs.map(m=>`<a href="#c-${m.id}">${esc(m.short||m.title)}</a>`).join("")}</div>` : ""; }).join("")}</nav>
+  ${groups.map(g=>{ const xs = inG(g); if (!xs.length) return "";
+    return `<h2 class="mgh">${esc(g.name)}</h2>${g.sub?`<p class="note">${fmt(g.sub)}</p>`:""}` + xs.map(m=>`<section class="cmp mapbox" id="c-${m.id}">
+      <div class="boxhead"><h3>${esc(m.title)}</h3>${copyBtn("c-"+m.id)}</div>${alsoTags(m)}${m.cap?`<p class="mcap">${fmt(m.cap)}</p>`:""}${diagram(m)}
+      ${m.note?`<p>${fmt(m.note)}</p>`:""}${m.tip?`<p><span class="tipl">${fmt(m.tip)}</span></p>`:""}
+      <p style="font-size:13px">Sources: ${esc(m.src)}</p></section>`).join(""); }).join("")}`;
+}
+
+/* ---------- Tips: every memory tip in this system on one page ---------- */
+function tipsView(){
+  const S = LOADED[sys], inS = x => x.sys===sys || (x.also||[]).includes(sys);
+  const dg = S.groups.map(g=>({g, xs: groupCards(g).filter(c=>c.tips && c.tips.length)})).filter(x=>x.xs.length);
+  const tg = S.txGroups.map(g=>({g, xs: groupTree(g).filter(x=>x.d.tip)})).filter(x=>x.xs.length);
+  const os = [...homeFirst(Object.values(LIST).filter(l=>inS(l) && l.tip)), ...homeFirst(Object.values(CMP).filter(c=>inS(c) && c.tip))];
+  const nD = dg.reduce((n,x)=>n + x.xs.reduce((m,c)=>m + c.tips.length, 0), 0), nT = tg.reduce((n,x)=>n + x.xs.length, 0), nO = os.length;
+  if (!nD && !nT && !nO) return `<p class="note">No memory tips in ${esc(SYSNAME[sys])} yet.</p>`;
+  const jb = (id, label) => `<button type="button" data-jump="${id}">${esc(label)}</button>`;
+  const part = (n, one, many) => n ? `${n} ${n===1 ? one : many}` : "";
+  const sum = [part(nD, "from a drug card", "from drug cards"), part(nT, "from a condition", "from conditions"), part(nO, "from a list or table", "from lists, tables &amp; maps")].filter(Boolean);
+  const okind = c => LIST[c.id] === c ? "List" : c.map ? "Map" : c.tx ? txKind(c) : "Table";
+  const ohref = c => LIST[c.id] === c ? "#l-"+c.id : (c.tx && !c.map ? "#t-" : "#c-")+c.id;
+  return `<p class="note">${nD+nT+nO} memory tips in ${esc(SYSNAME[sys])} — ${sum.join(", ")}. Tap a title to open it.</p>
+  <nav class="jump mj tj" aria-label="Jump to a group">${dg.length?`<div><b>Drugs</b><div class="tjrow">${dg.map(x=>jb("tp-g-"+x.g.id, x.g.name)).join("")}</div></div>`:""}${tg.length?`<div><b>Conditions</b><div class="tjrow">${tg.map(x=>jb("tp-t-"+x.g.id, x.g.name)).join("")}</div></div>`:""}${nO?`<div><b>Lists &amp; tables</b><div class="tjrow">${jb("tp-o", "Lists, tables & maps")}</div></div>`:""}</nav>
+  ${dg.length?`<h2 class="mgh">Drugs</h2>`:""}${dg.map(x=>`<section class="tipg" id="tp-g-${x.g.id}"><h3 class="gh">${esc(x.g.name)}</h3><div class="tgrid">${x.xs.map(c=>
+    `<article class="tipc"><a class="tipt" href="#d-${c.id}">${esc(c.title)}</a>${ul(c.tips)}</article>`).join("")}</div></section>`).join("")}
+  ${tg.length?`<h2 class="mgh">Conditions</h2>`:""}${tg.map(x=>`<section class="tipg" id="tp-t-${x.g.id}"><h3 class="gh">${esc(x.g.name)}</h3><div class="tgrid">${x.xs.map(({d,depth})=>
+    `<article class="tipc"><a class="tipt" href="#x-${d.id}">${depth?`<span class="subar" aria-hidden="true">↳ </span>`:""}${esc(d.name)}</a><div>${fmt(d.tip)}</div></article>`).join("")}</div></section>`).join("")}
+  ${nO?`<section class="tipg" id="tp-o"><h2 class="mgh">Lists, tables &amp; maps</h2><div class="tgrid">${os.map(c=>
+    `<article class="tipc"><span class="tipk">${okind(c)}</span><a class="tipt" href="${ohref(c)}">${esc(c.title)}</a><div>${fmt(c.tip)}</div></article>`).join("")}</div></section>`:""}`;
+}
+
+/* ---------- flashcards ---------- */
+let fcFilter = prefGet("fcf") || "all", session = null, flipped = false;
+let fcN = [10,20,50].includes(+prefGet("fcn")) ? +prefGet("fcn") : 20;          // new cards per session
+/* what is being studied: this system, all systems mixed, starred, recently missed, one group (topic), or one card's flashcards */
+let scope = {kind: prefGet("fcscope")==="mix" ? "mix" : "sys"};
+const ALLF = Object.values(LOADED).flatMap(S=>S.flash), FSYS = {};
+for (const k in LOADED) LOADED[k].flash.forEach(f=>FSYS[f[0]] = k);
+const WEEK = 7*DAY;
+const isMissed = f => { const s = store.fc[f[0]]; return !!(s && s.m && s.m >= Date.now() - WEEK); };
+const isStar = f => !!(store.st && store.st[f[0]]);
+/* the drug group ("g:") or treatment group ("t:") a flashcard belongs to in system s, from the card it points at */
+function fGroup(f, s){
+  const t = f[5][0], id = f[5].slice(2);
+  if (t==="d" && CARD[id]) return "g:"+gIn(CARD[id], s);
+  if (t==="x" && DX[id]) return "t:"+gIn(DX[id], s);
+  if (t==="c" && CMP[id] && CMP[id].tx) return "t:"+gIn(CMP[id], s);
+  return null;
+}
+/* a drug or condition and, for a condition, every subsection under it */
+function refsOf(ref){
+  const out = new Set([ref]);
+  if (ref.startsWith("x-")){ const walk = id => (KIDS[id]||[]).forEach(k=>{ out.add("x-"+k.id); walk(k.id); }); walk(ref.slice(2)); }
+  return out;
+}
+function deckBase(){
+  const own = LOADED[sys] ? LOADED[sys].flash : [];
+  switch (scope.kind){
+    case "mix":   return ALLF;
+    case "star":  return ALLF.filter(isStar);
+    case "miss":  return ALLF.filter(isMissed);
+    case "card":  { const r = refsOf(scope.id); return ALLF.filter(f=>r.has(f[5])); }
+    case "topic": return own.filter(f=>fGroup(f, sys)===scope.id);
+    default:      return own;
+  }
+}
+const deck = ()=> deckBase().filter(f=>fcFilter==="all" || f[2]===fcFilter);
+const shuffle = a=>{ for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function stats(){
+  const now = Date.now(); let n=0, d=0, l=0;
+  for (const f of deck()){ const s = store.fc[f[0]]; if (!s) n++; else { if (s.d<=now) d++; if (s.b>=3) l++; } }
+  return {n,d,l};
+}
+function start(mode){
+  const now = Date.now(), all = deck();
+  if (!mode) mode = ["star","miss","card"].includes(scope.kind) ? "all" : "due";   // small decks: go through every card
+  let q;
+  if (mode==="all") q = shuffle(all.slice());
+  else {
+    const due = all.filter(f=>store.fc[f[0]] && store.fc[f[0]].d<=now).sort((a,b)=>store.fc[a[0]].d-store.fc[b[0]].d);
+    q = [...due, ...shuffle(all.filter(f=>!store.fc[f[0]])).slice(0, fcN)];
+  }
+  session = {q, i:0, done:0, total:q.length, mode, missed:0, hist:[]}; flipped = false;
+}
+/* Leitner boxes: Again → back to box 0 (seen again this session); Got it → one box up; Easy → three boxes up */
+const nextBox = (s, g) => g==="again" ? 0 : Math.min(((s && s.b) || 0) + (g==="easy" ? 3 : 1), 5);
+const whenTxt = days => days < 1 ? "now" : days===1 ? "1 day" : days < 30 ? days+" days" : "1 month";
+function answer(g){
+  if (!session || !flipped || session.i>=session.q.length) return;
+  const f = session.q[session.i], old = store.fc[f[0]];
+  const s = old ? {...old} : {b:0, d:0, n:0};
+  s.n = (s.n||0)+1; let ins = -1;
+  if (g==="again"){ s.b = 0; s.d = Date.now(); s.m = Date.now(); session.missed++; ins = Math.min(session.i+4, session.q.length); session.q.splice(ins, 0, f); }
+  else { s.b = nextBox(old, g); s.d = Date.now() + IV[s.b]*DAY; session.done++; }
+  session.hist.push({i:session.i, id:f[0], old: old ? {...old} : null, ins, g});
+  store.fc[f[0]] = s; store.ts = Date.now(); save();
+  session.i++; flipped = false; render();
+}
+/* step back to the card just graded: its old schedule comes back and it can be answered again */
+function undo(){
+  const h = session && session.hist.pop(); if (!h) return;
+  if (h.old) store.fc[h.id] = h.old; else delete store.fc[h.id];
+  if (h.ins >= 0) session.q.splice(h.ins, 1);
+  if (h.g==="again") session.missed--; else session.done--;
+  session.i = h.i; flipped = true; store.ts = Date.now(); save(); render();
+}
+function toggleStar(id){
+  store.st = store.st || {};
+  if (store.st[id]) delete store.st[id]; else store.st[id] = 1;
+  store.ts = Date.now(); save(); render();
+}
+function deckPicker(){
+  const S = LOADED[sys], own = S ? S.flash : [];
+  const cur = scope.kind==="topic" ? "topic:"+scope.id : scope.kind;
+  const opt = (v, label, n) => `<option value="${v}"${cur===v?" selected":""}>${esc(label)}${n!=null?` (${n})`:""}</option>`;
+  const grp = (list, pre, title) => { const xs = (list||[]).map(g=>[pre+g.id, g.name, own.filter(f=>fGroup(f, sys)===pre+g.id).length]).filter(x=>x[2]);
+    return xs.length ? `<optgroup label="${title}">${xs.map(([id,name,n])=>opt("topic:"+id, name, n)).join("")}</optgroup>` : ""; };
+  return `<div class="fcopts"><label class="fcsel"><span>Deck</span><select data-deck aria-label="Choose a deck">
+      ${scope.kind==="card" ? opt("card", "This card: "+scope.label, deckBase().length) : ""}
+      ${opt("sys", SYSNAME[sys]+" — all", own.length)}${opt("mix", "All systems mixed", ALLF.length)}
+      ${opt("star", "★ Starred — all systems", ALLF.filter(isStar).length)}${opt("miss", "Missed in the last 7 days", ALLF.filter(isMissed).length)}
+      ${S ? grp(S.groups, "g:", "Drug groups in "+SYSNAME[sys]) + grp(S.txGroups, "t:", "Condition groups in "+SYSNAME[sys]) : ""}
+    </select></label>
+    <label class="fcsel sm"><span>New cards</span><select data-fcn aria-label="New cards per session">${[10,20,50].map(n=>`<option${n===fcN?" selected":""}>${n}</option>`).join("")}</select></label></div>`;
+}
+function emptyMsg(){
+  return scope.kind==="star" ? "No starred cards yet — tap ☆ on any flashcard to keep it here."
+    : scope.kind==="miss" ? "Nothing missed in the last 7 days."
+    : "Nothing is due and there are no new cards in this deck.";
+}
+function cardsView(){
+  if (!session) start();
+  const st = stats();
+  const seg = `<div class="seg" role="group" aria-label="Card type">${[["all","All"],["p","Drugs"],["t","Treatment"]].map(([k,l])=>`<button type="button" data-fcf="${k}" class="${fcFilter===k?"on":""}">${l}</button>`).join("")}</div>`;
+  const head = `${deckPicker()}<div class="fcbar">${seg}<div class="stats"><span><b>${st.n}</b>new</span><span><b>${st.d}</b>due</span><span><b>${st.l}</b>learned</span></div></div>`;
+  const pct = session.total ? Math.round(100*session.done/session.total) : 0;
+  const foot = `<div class="fcfoot"><span id="savewhere">${saveLabel()}</span><span id="reset"><button class="link" type="button" data-act="reset">Reset progress</button></span></div>`;
+  const back = `<button class="link fcback" type="button" data-act="undo" ${session.hist.length?"":"disabled"} title="Back to the card you just graded (Z)">← Back</button>`;
+  if (session.i >= session.q.length){
+    const msg = session.total ? `You went through ${session.total} card${session.total>1?"s":""}${session.missed?` and repeated ${session.missed} miss${session.missed>1?"es":""}`:""}.` : emptyMsg();
+    return `${head}${session.hist.length?`<div class="fcnav">${back}</div>`:""}<div class="done"><h2>${session.total?"Session done":"All caught up"}</h2><p>${msg}</p>
+      <p><button class="btn" type="button" data-act="due">Study due &amp; new</button> &nbsp; <button class="link" type="button" data-act="all">Review the whole deck</button></p></div>${foot}`;
+  }
+  const f = session.q[session.i], s = store.fc[f[0]], starred = isStar(f);
+  const where = scope.kind==="sys" || scope.kind==="topic" ? "" : SYSNAME[FSYS[f[0]]]+" · ";
+  const kind = `${where}${f[2]==="p"?"Drug":"Treatment"} · ${f[1]==="c"?"Concept":"Fact"}${session.mode==="all"?" · reviewing all":""}`;
+  const lab = (t, g) => `${t}<small>${g==="again" ? "now" : whenTxt(IV[nextBox(s, g)])}</small>`;
+  return `${head}<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>
+    <div class="fcnav">${back}<span class="hint">${session.done} of ${session.total} done</span></div>
+    <div class="fcwrap">
+      <button class="flash" type="button" data-act="flip" aria-live="polite">
+        <span class="kind">${kind}</span>
+        <div class="q">${fmt(f[3])}</div>
+        ${flipped?`<div class="a">${fmt(f[4])}<br><a href="#${f[5]}" data-open="1">Open the full card →</a></div>`:`<span class="hint">Tap or press Space to show the answer</span>`}
+      </button>
+      <button class="star${starred?" on":""}" type="button" data-act="star" aria-pressed="${starred}" aria-label="${starred?"Remove the star from":"Star"} this card" title="${starred?"Starred":"Star this card"} (S)">${starred?"★":"☆"}</button>
+    </div>
+    <div class="acts"><button class="again" type="button" data-act="again" ${flipped?"":"disabled"}>${lab("Again","again")}</button><button class="got" type="button" data-act="got" ${flipped?"":"disabled"}>${lab("Got it","got")}</button><button class="easy" type="button" data-act="easy" ${flipped?"":"disabled"}>${lab("Easy","easy")}</button></div>
+    <p class="hint keys">Keys: Space flip · 1 again · 2 got it · 3 easy · Z back · S star</p>
+    <p class="hint swipes">Tap to flip · swipe right = got it · swipe left = again</p>
+    ${foot}`;
+}
+
+/* ---------- "Which drug?" quiz: one reaction, four drugs, one of them on FA's list for it (data/quiz.js) ---------- */
+const QZ = window.QUIZ || {q:{}, pool:[], areas:{}, other:{}, near:{}};
+const qzArea = t => QZ.q[t] ? QZ.q[t].f : QZ.other[t];
+const qzAll = () => Object.keys(QZ.q).filter(id=>LIST[id]);
+const qzIn = s => qzAll().filter(id=>LIST[id].sys===s || (LIST[id].also||[]).includes(s));
+let qz = {scope: prefGet("qzscope")==="all" ? "all" : "sys", q:null, k:0, recent:[], last:""};
+/* kept with flashcard progress (synced to the account): total answered, total right, and the reactions answered wrong */
+const qzStore = () => { const Z = store.qz = store.qz || {n:0, r:0, miss:{}}; Z.miss = Z.miss || {}; return Z; };
+const qzMissed = () => Object.keys(qzStore().miss).filter(id=>QZ.q[id] && LIST[id]);
+const qzScope = () => qz.scope==="miss" ? "miss" : qz.scope==="sys" && qzIn(sys).length ? "sys" : "all";
+const qzLists = () => { const sc = qzScope(); return sc==="miss" ? qzMissed() : sc==="sys" ? qzIn(sys) : qzAll(); };
+const lcs = x => String(x).toLowerCase();
+/* wrong options: a fixed safe set where one is given; otherwise pool drugs not known for this reaction or anything near it */
+function qzWrong(id){
+  const q = QZ.q[id], near = (QZ.near||{})[id] || [];
+  if (q.d) return q.d.filter(n=>!q.a.some(a=>lcs(a)===lcs(n)));
+  const txt = lcs(plain(LIST[id].title+" "+LIST[id].items.join(" ")));
+  return QZ.pool.filter(p=>!p.bad.includes(id) && !p.bad.some(t=>qzArea(t)===q.f || near.includes(t))
+    && !new RegExp("(^|[^a-z0-9])"+reEsc(lcs(p.n))+"(?![a-z0-9])").test(txt) && !q.a.some(a=>lcs(a)===lcs(p.n))).map(p=>p.n);
+}
+function qzNew(){
+  const ids = qzLists(); qz.q = null; if (!ids.length) return;
+  let pick = ids.filter(id=>!qz.recent.includes(id)); if (!pick.length) pick = ids;
+  for (const id of shuffle(pick.slice())){
+    const q = QZ.q[id], wrong = shuffle(qzWrong(id)).slice(0, 3); if (wrong.length < 3) continue;
+    let as = q.a.filter(a=>a!==qz.last); if (!as.length) as = q.a;
+    const right = as[Math.floor(Math.random()*as.length)], opts = shuffle([right, ...wrong]);
+    qz.q = {id, opts, right: opts.indexOf(right), picked: -1}; qz.last = right;
+    qz.recent.push(id); while (qz.recent.length > Math.min(12, Math.floor(ids.length/2))) qz.recent.shift();
+    return;
+  }
+}
+function qzAnswer(i){
+  const q = qz.q; if (!q || q.picked >= 0 || !(i >= 0 && i < q.opts.length)) return;
+  q.picked = i; qz.k++;
+  const Z = qzStore(), ok = i===q.right;           // a right answer clears the reaction from "Missed"; a wrong one adds it
+  Z.n++; if (ok){ Z.r++; delete Z.miss[q.id]; } else Z.miss[q.id] = Date.now();
+  store.ts = Date.now(); save();
+  render();
+  const nx = $('[data-qz="next"]'); if (nx){ nx.focus({preventScroll:true}); const v = $(".qv"); if (v) v.scrollIntoView({block:"nearest"}); }
+}
+function qzNext(){ qzNew(); render(); const o = $('[data-qopt="0"]'); if (o) o.focus({preventScroll:true}); const c = $(".qcard"); if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({block:"start"}); }
+const cardsNav = () => `<nav class="sub" aria-label="Flashcard modes">${[["cards","Flashcards","fc"],["quiz","Which drug? quiz","quiz"]].map(([h,l,k])=>`<a href="#${h}" class="${R.sub===k?"on":""}">${l}</a>`).join("")}</nav>`;
+function quizView(){
+  const own = qzIn(sys), sc = qzScope(), Z = qzStore();
+  if (!qz.q || (sc==="sys" && !own.includes(qz.q.id))) qzNew();
+  const nm = qzMissed().length;
+  const seg = `<div class="seg" role="group" aria-label="Questions from">${[["sys","This system",own.length],["all","All systems",qzAll().length],["miss","Missed",nm]].map(([k,l,n])=>
+    `<button type="button" data-qscope="${k}" class="${sc===k?"on":""}${k==="miss"&&n?" hasmiss":""}" aria-pressed="${sc===k}" ${n||sc===k?"":"disabled"}${k==="miss"?' title="Reactions you answered wrong — a right answer clears one"':""}>${l} <small>${n}</small></button>`).join("")}</div>`;
+  const head = `<div class="fcbar qzbar">${seg}<div class="stats"><span><b>${Z.r}</b>right</span><span><b>${Z.n}</b>answered</span>${Z.n?`<button class="link" type="button" data-qz="reset">Reset score</button>`:""}</div></div>`;
+  const q = qz.q;
+  if (!q) return sc==="miss"
+    ? `${head}<div class="done"><h2>No missed questions</h2><p>Every reaction you got wrong has since been answered right.</p><p><button class="btn" type="button" data-qscope="all">Quiz all systems</button></p></div>`
+    : `${head}<div class="done"><h2>No questions here yet</h2><p>Switch to <b>All systems</b> above.</p></div>`;
+  const Q = QZ.q[q.id], L = LIST[q.id], done = q.picked >= 0, ok = q.picked===q.right;
+  const opt = (t, i) => { const st = !done ? "" : i===q.right ? " ok" : i===q.picked ? " no" : " dim";
+    return `<button type="button" class="qo${st}" data-qopt="${i}"${done?' aria-disabled="true"':""}><kbd>${i+1}</kbd><span>${esc(t)}</span>${done && i===q.right ? `<em>✓ <span class="vh">the answer</span></em>` : done && i===q.picked ? `<em>✗ <span class="vh">your pick</span></em>` : ""}</button>`; };
+  const pk = done ? q.opts[q.picked] : "", pd = QZ.pool.find(p=>p.n===pk);
+  const elsewhere = done && !ok && pd ? (pd.on||[]).filter(id=>LIST[id] && id!==q.id) : [];
+  const fb = !done ? "" : `<div class="qfb"><div class="qnext"><p class="qv ${ok?"ok":"no"}" role="status">${ok ? `<b>Right.</b>` : `<b>Not quite</b> — the answer is <b>${esc(q.opts[q.right])}</b>.`}</p><button class="btn" type="button" data-qz="next">Next question →</button></div>
+    ${!ok ? (elsewhere.length ? `<p class="qelse">${esc(pk)} is on ${elsewhere.length>1?"these lists":"this list"} instead:</p><div class="chips">${elsewhere.map(id=>`<a href="#l-${id}">${esc(LIST[id].title)}</a>`).join("")}</div>` : `<p class="qelse">${esc(pk)} is not on this list.</p>`) : ""}
+    <div class="qlist"><h3>The whole list · ${esc(L.title)}</h3>${ul(L.items)}${L.tip?`<p><span class="tipl">${fmt(L.tip)}</span></p>`:""}<p><a class="xl" href="#l-${L.id}">Open it in Lists →</a></p></div></div>`;
+  return `${head}<div class="qcard"><span class="kind">${esc(QZ.areas[Q.f]||"")}${sc!=="sys" ? " · "+esc(SYSNAME[L.sys]) : ""} · ${sc==="miss" ? `Retry · ${nm} left` : "Question "+(qz.k + (done ? 0 : 1))}</span>
+    <div class="q">${fmt(Q.s)}</div>
+    <div class="qopts" role="group" aria-label="Answer choices">${q.opts.map(opt).join("")}</div>${fb}</div>
+    <p class="hint keys">Keys: 1–4 pick · Enter next</p>
+    <p class="qnote">Built from First Aid's drug-reaction lists (with a few B&amp;B additions). Wrong options are drugs from unrelated lists, picked to avoid any drug known for that reaction — rare links included.</p>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  R = parse();
+  if (!(R.tab==="pharm" && R.sub==="drugs" && R.id)) cameFrom = null;
+  if (R.id){ const item = R.tab==="tx" ? (R.sub==="glance" ? CMP[R.id] : DX[R.id]) : R.sub==="drugs" ? CARD[R.id] : R.sub==="lists" ? LIST[R.id] : CMP[R.id];
+    if (item && item.sys && LOADED[item.sys] && (!LOADED[sys] || !(item.sys===sys || (item.also||[]).includes(sys)))) setSys(item.sys); }
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on", a.dataset.tab===R.tab));
+  document.body.className = "t-"+R.tab;
+  applySysColor();
+  systemsBar();
+  const ready = !!LOADED[sys];
+  let h = "";
+  if (R.tab==="pharm"){
+    h = subNav();
+    if (!ready) h += notReady("Drug cards, lists and comparison tables");
+    else if (R.sub==="drugs"){
+      const c = CARD[R.id] || LOADED[sys].groups.flatMap(groupCards)[0];
+      h += `<div class="md ${R.id?"show":""}"><aside class="list" aria-label="Drug cards">${drugList()}</aside><section class="detail">${c?drugCard(c):""}</section></div>`;
+    }
+    else if (R.sub==="lists") h += listsView();
+    else if (R.sub==="maps") h += mapsView();
+    else if (R.sub==="tips") h += tipsView();
+    else h += compareView();
+  } else if (R.tab==="tx"){
+    h = txNav();
+    if (!ready) h += notReady("Treatment lines");
+    else if (R.sub==="glance") h += glanceView();
+    else { const d = DX[R.id] || txOrder()[0];
+      h += `<div class="md ${R.id?"show":""}"><aside class="list" aria-label="Conditions">${txList()}</aside><section class="detail">${dxCard(d)}</section></div>`; }
+  } else {
+    h = `<div class="fc">${cardsNav()}${R.sub==="quiz" ? quizView() : ready ? cardsView() : notReady("Flashcards")}</div>`;
+  }
+  const fa = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.act : null;
+  h = h.split(/(<[^>]*>)/).map((t,i)=>i%2 ? t : t.replace(/[⊕⊝]/g, m=>`<span class="pm">${m}</span>`)).join("");   // text only, never inside tags
+  $("#main").innerHTML = h;
+  document.querySelectorAll("textarea[data-nref]").forEach(grow);
+  if (fa){ const el = $(`[data-act="${fa}"]`); if (el && !el.disabled) el.focus({preventScroll:true}); }
+  setSticky();
+  if (R.id && (R.sub==="lists" || R.sub==="compare" || R.sub==="maps") && R.tab==="pharm"){
+    const el = document.getElementById((R.sub==="lists"?"l-":"c-")+R.id);
+    if (el){ el.scrollIntoView({block:"start"}); el.classList.add("hl"); }
+  } else if (R.id && R.tab==="tx" && R.sub==="glance"){
+    const el = document.getElementById("t-"+R.id);
+    if (el){ el.scrollIntoView({block:"start"}); el.classList.add("hl"); }
+  } else if (R.tab!=="cards"){
+    const li = $(".list .item.on"); if (li && window.innerWidth>=900) li.scrollIntoView({block:"nearest"});
+  }
+}
+function setSticky(){
+  const th = $("#top").offsetHeight, sb = $("#systems");
+  const st = getComputedStyle(sb).position==="sticky" ? th + sb.offsetHeight : th;
+  document.documentElement.style.setProperty("--toph", th+"px");
+  document.documentElement.style.setProperty("--stickh", (st+12)+"px");
+}
+let lastHash = location.hash;
+window.addEventListener("hashchange", ()=>{
+  const detailNav = /^#[dx]-/.test(location.hash);
+  render();
+  if (detailNav || !/^#[lct]-/.test(location.hash)) window.scrollTo(0,0);
+  lastHash = location.hash; closeResults(); afterNav();
+});
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const mc = e.target.closest('.dg[data-map] a[href^="#d-"]');
+  if (mc){ cameFrom = mc.closest(".dg").dataset.map; cameHash = location.hash || "#"; }
+  const hc = e.target.closest("[data-hlcol]");
+  if (hc){                                   // spectrum grid: keep only the drugs that cover this column
+    const g = hc.closest(".dg"), k = +hc.dataset.hlcol, on = g.dataset.col===String(k);
+    g.dataset.col = on ? "" : String(k);
+    g.querySelectorAll("[data-hlcol]").forEach(b=>b.setAttribute("aria-pressed", String(!on && +b.dataset.hlcol===k)));
+    let n = 0, tot = 0;
+    g.querySelectorAll("tbody tr[data-v]").forEach(tr=>{ const off = !on && tr.dataset.v[k]==="0"; tr.classList.toggle("dim", off); tot++; if (!off) n++; });
+    const sum = g.querySelector(".gsum"); if (sum) sum.textContent = on ? "" : `${n} of ${tot} rows cover ${hc.textContent.trim()} — tap the column again to show all`;
+    return;
+  }
+  const tg = e.target.closest("[data-tog]");
+  if (tg){                                   // show or hide a condition's subsections without leaving the page
+    const n = tg.closest(".tnode"), id = tg.dataset.tog, on = !n.classList.contains("open");
+    n.classList.toggle("open", on); tg.setAttribute("aria-expanded", String(on));
+    tg.setAttribute("aria-label", tg.getAttribute("aria-label").replace(/^(Show|Hide)/, on ? "Hide" : "Show"));
+    if (on) openSet.add(id); else openSet.delete(id);
+    prefSet("open", JSON.stringify([...openSet]));
+    return;
+  }
+  const sw = e.target.closest("[data-switch]");
+  if (sw){
+    const box = sw.closest(".lbox,.cmp");        // a shared list or table: jump to the same box in the other system
+    setSys(sw.dataset.switch);
+    if (box && location.hash !== "#"+box.id) location.hash = box.id;
+    else { render(); if (!box) window.scrollTo(0,0); }
+    return;
+  }
+  const sb = e.target.closest("[data-sys]");
+  if (sb && R.tab==="cards" && R.sub!=="quiz" && (scope.kind!=="sys" || sb.dataset.sys!==sys)){ scope = {kind:"sys"}; prefSet("fcscope","sys"); session = null; }
+  if (sb && R.tab==="cards" && R.sub==="quiz" && sb.dataset.sys!==sys && qz.scope==="sys") qz.q = null;
+  if (sb){ setSys(sb.dataset.sys); if (R.id){ location.hash = R.tab==="tx"?(R.sub==="glance"?"tx-glance":"tx"):R.tab==="cards"?"cards":(R.sub==="drugs"?"pharm":R.sub); } else render(); return; }
+  const bk = e.target.closest("[data-back]");
+  if (bk){ location.hash = bk.dataset.back.slice(1); return; }
+  const sd = e.target.closest("[data-study]");
+  if (sd){ const ref = sd.dataset.study, it = ref[0]==="d" ? CARD[ref.slice(2)] : DX[ref.slice(2)];
+    scope = {kind:"card", id:ref, label: it.title || it.name}; session = null; location.hash = "cards"; return; }
+  const jp = e.target.closest("[data-jump]");
+  if (jp){ const el = document.getElementById(jp.dataset.jump); if (el) el.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); return; }
+  const qo = e.target.closest("[data-qopt]");
+  if (qo){ qzAnswer(+qo.dataset.qopt); return; }
+  const qb = e.target.closest("[data-qz]");
+  if (qb){ if (qb.dataset.qz==="next") qzNext(); else { const Z = qzStore(); Z.n = Z.r = 0; store.ts = Date.now(); save(); render(); } return; }
+  const qs = e.target.closest("[data-qscope]");
+  if (qs){ qz.scope = qs.dataset.qscope; if (qz.scope!=="miss") prefSet("qzscope", qz.scope); qzNew(); render(); return; }
+  const ff = e.target.closest("[data-fcf]");
+  if (ff){ fcFilter = ff.dataset.fcf; prefSet("fcf", fcFilter); session = null; render(); return; }
+  if (e.target.closest("[data-open]")) return;
+  const act = e.target.closest("[data-act]");
+  if (act){
+    const a = act.dataset.act;
+    if (a==="flip"){ if (Date.now() - swiped < 300) return; flipped = !flipped; render(); }
+    else if (a==="again"||a==="got"||a==="easy") answer(a);
+    else if (a==="undo") undo();
+    else if (a==="star"){ const f = session && session.q[session.i]; if (f) toggleStar(f[0]); }
+    else if (a==="due"||a==="all"){ start(a); render(); }
+    else if (a==="reset"){ $("#reset").innerHTML = `Erase all flashcard progress? Stars, notes and quiz scores stay. <button class="link" type="button" data-act="reset-yes">Yes, reset</button> · <button class="link" type="button" data-act="reset-no">Cancel</button>`; }
+    else if (a==="reset-yes"){ store = {v:1, ts:Date.now(), fc:{}, st:store.st||{}, notes:store.notes||{}, ...(store.qz ? {qz:store.qz} : {})}; save(); session = null; render(); }
+    else if (a==="reset-no"){ render(); }
+  }
+});
+document.addEventListener("keydown", e=>{
+  if (R.tab!=="cards" || e.target.closest("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (R.sub==="quiz"){
+    if (!qz.q) return;
+    if (/^[1-4]$/.test(e.key) && qz.q.picked < 0){ e.preventDefault(); qzAnswer(+e.key - 1); }
+    else if ((e.key==="Enter" || e.key===" ") && qz.q.picked >= 0 && !e.target.closest("button,a")){ e.preventDefault(); qzNext(); }
+    return;
+  }
+  if (!session) return;
+  const k = e.key.toLowerCase();
+  if (k==="z"){ e.preventDefault(); undo(); return; }
+  if (session.i>=session.q.length) return;
+  if (k===" "||k==="enter"){ if (!e.target.closest("button,a")){ e.preventDefault(); flipped = !flipped; render(); } }
+  else if (k==="1") answer("again");
+  else if (k==="2") answer("got");
+  else if (k==="3") answer("easy");
+  else if (k==="s"){ toggleStar(session.q[session.i][0]); }
+});
+document.addEventListener("change", e=>{
+  const dk = e.target.closest("[data-deck]");
+  if (dk){ const v = dk.value; if (v==="card") return;
+    scope = v.startsWith("topic:") ? {kind:"topic", id:v.slice(6)} : {kind:v}; prefSet("fcscope", v==="mix" ? "mix" : "sys"); session = null; render(); return; }
+  const fn = e.target.closest("[data-fcn]");
+  if (fn){ fcN = +fn.value; prefSet("fcn", String(fcN)); session = null; render(); }
+});
+/* phone: swipe a flipped card right for "Got it", left for "Again" */
+let sw0 = null, swiped = 0;
+document.addEventListener("pointerdown", e=>{ const c = e.target.closest(".fcwrap"); if (c && e.pointerType!=="mouse" && !e.target.closest(".star")) sw0 = {x:e.clientX, y:e.clientY, el:c, id:e.pointerId, on:false}; });
+document.addEventListener("pointermove", e=>{
+  if (!sw0 || e.pointerId!==sw0.id) return;
+  const dx = e.clientX - sw0.x, dy = e.clientY - sw0.y;
+  if (!sw0.on && flipped && Math.abs(dx) > 14 && Math.abs(dx) > 1.4*Math.abs(dy)){ sw0.on = true; sw0.el.classList.add("drag"); }
+  if (sw0.on){ sw0.el.style.transform = `translateX(${dx}px) rotate(${dx/45}deg)`; sw0.el.dataset.sw = dx > 80 ? "got" : dx < -80 ? "again" : ""; }
+});
+function swipeEnd(e, cancel){
+  if (!sw0 || e.pointerId!==sw0.id) return;
+  const s = sw0; sw0 = null; if (!s.on) return;
+  swiped = Date.now(); s.el.classList.remove("drag");
+  const dx = e.clientX - s.x;
+  if (!cancel && Math.abs(dx) > 80) answer(dx > 0 ? "got" : "again");
+  else { s.el.style.transform = ""; s.el.dataset.sw = ""; }
+}
+document.addEventListener("pointerup", e=>swipeEnd(e, false));
+document.addEventListener("pointercancel", e=>swipeEnd(e, true));
+
+/* ---------- search box ---------- */
+const qi = $("#q"), rs = $("#results"); let hits = [], sel = -1;
+function closeResults(){ rs.hidden = true; sel = -1; }
+function showResults(){
+  const v = qi.value.trim();
+  if (!v){ closeResults(); return; }
+  hits = search(v); sel = hits.length ? 0 : -1;
+  const tm = termsOf(v);
+  rs.innerHTML = hits.length ? hits.map((x,i)=>`<a href="${x.href}" class="${i===sel?"sel":""}"><span class="rt">${x.t}</span>${markText(x.title, tm)}<span class="rs">${markText(x.sub, tm)}</span></a>`).join("") : `<div class="none">No match for “${esc(v)}”.</div>`;
+  rs.hidden = false;
+}
+qi.addEventListener("input", showResults);
+qi.addEventListener("focus", ()=>{ if (qi.value.trim()) showResults(); });
+qi.addEventListener("keydown", e=>{
+  if (e.key==="Escape"){ qi.value=""; closeResults(); qi.blur(); }
+  else if ((e.key==="ArrowDown"||e.key==="ArrowUp") && hits.length){ e.preventDefault(); sel = (sel + (e.key==="ArrowDown"?1:-1) + hits.length) % hits.length; [...rs.querySelectorAll("a")].forEach((a,i)=>a.classList.toggle("sel", i===sel)); rs.querySelectorAll("a")[sel].scrollIntoView({block:"nearest"}); }
+  else if (e.key==="Enter" && hits[sel]){ e.preventDefault(); const h = hits[sel].href; hlTerms = termsOf(qi.value); hlHash = h; closeResults(); qi.blur(); if (location.hash===h){ render(); afterNav(); } else location.hash = h; }
+});
+rs.addEventListener("click", e=>{ const a = e.target.closest("a"); if (a){ hlTerms = termsOf(qi.value); hlHash = a.getAttribute("href"); closeResults(); qi.blur(); if (location.hash===a.getAttribute("href")){ e.preventDefault(); render(); afterNav(); } } });
+document.addEventListener("pointerdown", e=>{ if (!e.target.closest(".search")) closeResults(); });
+window.addEventListener("resize", setSticky);
+
+/* ---------- search highlights ---------- */
+let hlTerms = null, hlHash = null;
+const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const termsOf = q => q.toLowerCase().replace(/beta/g,"β").replace(/alpha/g,"α").split(/\s+/).filter(t=>t.length>1 || /[αβ]/.test(t));
+function markText(str, terms){
+  if (!terms.length) return esc(str);
+  const re = new RegExp("(" + terms.map(reEsc).join("|") + ")", "gi");
+  return String(str).split(re).map((p,i)=> i%2 ? `<mark>${esc(p)}</mark>` : esc(p)).join("");
+}
+/* wrap the searched words on the page you opened from the search box (once — gone on the next page) */
+function highlightIn(root, terms){
+  if (!root || !terms || !terms.length) return;
+  const re = new RegExp(terms.map(reEsc).join("|"), "gi"), nodes = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => n.nodeValue.trim() && !n.parentElement.closest("script,style,mark,svg,input,select,textarea,button.star,.cpy") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+  while (w.nextNode()) nodes.push(w.currentNode);
+  let first = null;
+  for (const n of nodes){
+    const t = n.nodeValue; re.lastIndex = 0; if (!re.test(t)) continue; re.lastIndex = 0;
+    const frag = document.createDocumentFragment(); let last = 0, m;
+    while ((m = re.exec(t))){ frag.append(t.slice(last, m.index)); const mk = document.createElement("mark"); mk.className = "srch"; mk.textContent = m[0]; frag.append(mk); first = first || mk; last = m.index + m[0].length; }
+    frag.append(t.slice(last)); n.replaceWith(frag);
+  }
+  if (first){ const r = first.getBoundingClientRect(); if (r.top > window.innerHeight - 80 || r.bottom < 120) first.scrollIntoView({block:"center"}); }
+}
+/* things to do once a new page is on screen */
+function afterNav(){
+  if (slideDir){ const c = $(".detail .card"); if (c) c.classList.add(slideDir); slideDir = ""; }
+  if (hlHash && location.hash===hlHash){ const h = hlHash.slice(1); highlightIn(/^[dx]-/.test(h) ? $(".detail .card") : document.getElementById(h), hlTerms); }
+  hlHash = null; updTop();
+}
+
+/* ---------- display menu: theme and text size ---------- */
+const ZOOMS = [0.9, 1, 1.1, 1.2, 1.3], rootEl = document.documentElement;
+let themePref = ["light","dark"].includes(prefGet("theme")) ? prefGet("theme") : "auto";
+let zoom = ZOOMS.includes(+prefGet("zoom")) ? +prefGet("zoom") : 1;
+let hostTheme = rootEl.getAttribute("data-theme");          // what the viewer itself asked for
+function applyTheme(){
+  if (themePref==="auto"){ if (hostTheme) rootEl.setAttribute("data-theme", hostTheme); else rootEl.removeAttribute("data-theme"); }
+  else rootEl.setAttribute("data-theme", themePref);
+}
+/* the viewer may set data-theme later; follow it on Auto, keep the person's own choice otherwise */
+new MutationObserver(()=>{ const v = rootEl.getAttribute("data-theme");
+  if (themePref==="auto") hostTheme = v; else if (v!==themePref){ hostTheme = v; rootEl.setAttribute("data-theme", themePref); }
+}).observe(rootEl, {attributes:true, attributeFilter:["data-theme"]});
+function applyZoom(){ rootEl.style.setProperty("--zm", String(zoom)); setSticky(); }
+function dispHTML(){
+  const i = ZOOMS.indexOf(zoom);
+  return `<h4>Theme</h4><div class="seg" role="group" aria-label="Theme">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k,l])=>`<button type="button" data-theme-set="${k}" class="${themePref===k?"on":""}" aria-pressed="${themePref===k}">${l}</button>`).join("")}</div>
+    <h4>Text size</h4><div class="zrow"><button type="button" data-zoom="-1" ${i<=0?"disabled":""} aria-label="Smaller text">A−</button><output aria-live="polite">${Math.round(zoom*100)}%</output><button type="button" data-zoom="1" ${i>=ZOOMS.length-1?"disabled":""} aria-label="Larger text">A+</button>${zoom!==1?`<button class="link" type="button" data-zoom="0">Reset</button>`:""}</div>`;
+}
+const dispBtn = $("#dispbtn"), disp = $("#disp");
+function openDisp(on){ disp.hidden = !on; dispBtn.setAttribute("aria-expanded", String(on)); if (on) disp.innerHTML = dispHTML(); }
+dispBtn.addEventListener("click", ()=>openDisp(disp.hidden));
+disp.addEventListener("click", e=>{
+  const t = e.target.closest("[data-theme-set]");
+  if (t){ themePref = t.dataset.themeSet; prefSet("theme", themePref); applyTheme(); disp.innerHTML = dispHTML(); return; }
+  const z = e.target.closest("[data-zoom]");
+  if (z){ const d = +z.dataset.zoom, i = ZOOMS.indexOf(zoom); zoom = d===0 ? 1 : ZOOMS[Math.max(0, Math.min(ZOOMS.length-1, i+d))]; prefSet("zoom", String(zoom)); applyZoom(); disp.innerHTML = dispHTML(); }
+});
+document.addEventListener("pointerdown", e=>{ if (!disp.hidden && !e.target.closest("#disp,#dispbtn")) openDisp(false); });
+document.addEventListener("keydown", e=>{ if (e.key==="Escape" && !disp.hidden){ openDisp(false); dispBtn.focus(); } });
+
+/* ---------- back to top ---------- */
+const toTop = $("#totop"); let ttRaf = 0;
+function updTop(){ ttRaf = 0; toTop.hidden = !(window.scrollY > 900 && R.tab!=="cards"); }
+window.addEventListener("scroll", ()=>{ if (!ttRaf) ttRaf = requestAnimationFrame(updTop); }, {passive:true});
+toTop.addEventListener("click", ()=>window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
+
+/* ---------- copy a link to a card, list or table ---------- */
+document.addEventListener("click", e=>{
+  const cp = e.target.closest("button[data-copy]"); if (!cp) return;
+  const url = SHARE + "#" + cp.dataset.copy, sp = cp.querySelector("span");
+  const ok = () => { cp.classList.add("ok"); sp.textContent = "Copied"; setTimeout(()=>{ cp.classList.remove("ok"); sp.textContent = "Copy link"; }, 1800); };
+  const manual = () => { const box = document.createElement("span"); box.className = "cpy"; box.innerHTML = LINKSVG + `<input readonly aria-label="Link to copy">`;
+    const inp = box.querySelector("input"); inp.value = url; cp.replaceWith(box); inp.focus(); inp.select(); };
+  try { navigator.clipboard.writeText(url).then(ok, manual); } catch(err){ manual(); }
+});
+
+/* ---------- personal notes: add, type (saved as you go), list marker, collapse when emptied ---------- */
+function grow(ta){ ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+function markList(ref){
+  const has = !!noteOf(ref).trim();
+  document.querySelectorAll(`.list a.item[href="#${ref}"] > b`).forEach(b=>{ const m = b.querySelector(".nmk");
+    if (has && !m) b.insertAdjacentHTML("beforeend", NOTESVG); else if (!has && m) m.remove(); });
+}
+let noteT = 0;
+function noteFlush(){ if (noteT){ clearTimeout(noteT); noteT = 0; save(); } }
+document.addEventListener("click", e=>{
+  const na = e.target.closest("[data-nadd]"); if (!na) return;
+  const box = na.closest(".nbox"); box.innerHTML = noteArea(na.dataset.nadd, ""); box.querySelector("textarea").focus();
+});
+document.addEventListener("input", e=>{
+  const ta = e.target.closest && e.target.closest("textarea[data-nref]"); if (!ta) return;
+  grow(ta);
+  const ref = ta.dataset.nref, st = ta.parentElement.querySelector(".nst span");
+  store.notes = store.notes || {};
+  if (ta.value.trim()) store.notes[ref] = ta.value; else delete store.notes[ref];
+  store.ts = Date.now(); markList(ref);
+  if (st) st.textContent = "Saving…";
+  clearTimeout(noteT); noteT = setTimeout(()=>{ noteT = 0; save(); if (st && st.isConnected) st.textContent = "Saved"; }, 500);
+});
+document.addEventListener("focusout", e=>{
+  const ta = e.target.closest && e.target.closest("textarea[data-nref]"); if (!ta) return;
+  noteFlush();
+  if (!ta.value.trim()){ const box = ta.closest(".nbox"); if (box) box.innerHTML = noteAdd(ta.dataset.nref); }
+});
+window.addEventListener("pagehide", noteFlush);
+
+/* ---------- phone: swipe a drug or condition card sideways for the next / previous one ---------- */
+let ts0 = null, slideDir = "";
+const hScroll = (el, stop) => { for (; el && el!==stop; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true; return false; };
+document.addEventListener("touchstart", e=>{
+  ts0 = null;
+  if (e.touches.length!==1 || window.innerWidth >= 900 || !R.id || R.tab==="cards") return;
+  const t = e.touches[0], card = e.target.closest(".md .detail .card");
+  if (!card || e.target.closest("textarea") || t.clientX < 24 || t.clientX > window.innerWidth - 24 || hScroll(e.target, card)) return;
+  ts0 = {x:t.clientX, y:t.clientY, t:Date.now()};
+}, {passive:true});
+document.addEventListener("touchend", e=>{
+  if (!ts0) return; const s = ts0; ts0 = null;
+  const t = e.changedTouches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+  if (Date.now() - s.t > 800 || Math.abs(dx) < 80 || Math.abs(dx) < 2*Math.abs(dy) || String(window.getSelection()||"")) return;
+  const a = document.querySelector(dx < 0 ? ".detail .pn a.nx" : ".detail .pn a:not(.nx)");
+  if (a){ slideDir = dx < 0 ? "inR" : "inL"; location.hash = a.getAttribute("href"); }
+}, {passive:true});
+
+applyTheme(); applyZoom();
+render();
+initDb();
+}
+</script>
+<div id="upd" class="upd" role="status" hidden><span>A new version of the app is ready.</span><button type="button" id="updgo">Reload</button></div>
+<script>
+/* standalone app: status-bar colour follows the tab, offline cache, update notice */
+(function(){
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function tint(){ var c = getComputedStyle(document.body).getPropertyValue("--band").trim(); if (c && meta) meta.setAttribute("content", c); }
+  new MutationObserver(tint).observe(document.body, {attributes:true, attributeFilter:["class"]});
+  new MutationObserver(tint).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tint); } catch(e){}
+  tint();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); } catch(e){}
+  if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || location.hostname === "localhost")) return;
+  var had = !!navigator.serviceWorker.controller, shown = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if (!had){ had = true; return; }                                  // first install: nothing to refresh
+    if (document.visibilityState === "hidden"){ location.reload(); return; }
+    var b = document.getElementById("upd"); if (b && !shown){ shown = true; b.hidden = false; }
+  });
+  document.getElementById("updgo").addEventListener("click", function(){ location.reload(); });
+  addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+})();
+</script>
+</body>
+</html>
