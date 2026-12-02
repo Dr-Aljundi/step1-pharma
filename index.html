@@ -88,8 +88,9 @@ table.gl{min-width:0;table-layout:fixed;font-size:15px;background:var(--bg)}
 .md.show .list{display:none}
 .md.show .detail{display:block}
 @media(min-width:900px){.md{grid-template-columns:330px minmax(0,1fr)}.md .list,.md.show .list{display:block;position:sticky;top:calc((var(--stickh,170px) + 8px) / var(--zm,1));max-height:calc((100vh - var(--stickh,170px) - 16px) / var(--zm,1));overflow:auto;padding-right:6px}.md .detail{display:block}.back:not(.tomap){display:none!important}.back.tomap{margin-left:0!important}}
-.gh{font:700 15px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--sysink);margin:18px 0 6px;letter-spacing:.01em}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 16px/1.25 "Barlow Semi Condensed",sans-serif;color:var(--sysink);background:var(--blush);border-left:4px solid var(--sysd);border-radius:0 8px 8px 0;padding:8px 10px 8px 12px;margin:24px 0 6px;letter-spacing:.01em}
 .gh:first-child{margin-top:4px}
+.gh small{flex:none;font:700 12px/1 "Source Sans 3",sans-serif;color:var(--sysink);background:var(--bg);border:1px solid var(--edge);border-radius:999px;padding:3px 8px;min-width:24px;text-align:center}
 .item{display:block;text-decoration:none;padding:10px 12px;border-radius:10px;border:1px solid transparent}
 .item b{display:block;font-weight:600;line-height:1.25}
 .item span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -468,6 +469,8 @@ table.spec tr.dim{opacity:.18}
 .fcsel.sm select{width:96px}
 .fcsel select{font:600 16px "Source Sans 3",sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:44px;max-width:100%}
 .fcnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px;min-height:34px}
+.fcback{display:inline-flex;align-items:center;gap:5px}
+.fcback svg{width:17px;height:17px;flex:none}
 .fcback:disabled{opacity:.35;cursor:default;text-decoration:none}
 .fcwrap{position:relative;touch-action:pan-y;transition:transform .2s}
 .fcwrap.drag{transition:none}
@@ -488,7 +491,17 @@ table.spec tr.dim{opacity:.18}
 .btn{border:0;border-radius:10px;background:var(--sysd);color:#fff;padding:12px 18px;font:700 17px "Barlow Semi Condensed",sans-serif;cursor:pointer;min-height:46px}
 .done{text-align:center;padding:36px 10px}
 .done h2{font-size:32px;margin:0 0 6px}
-footer{border-top:1px solid var(--line);padding:18px max(16px,4vw) 28px;font-size:14px;color:var(--mute);max-width:1240px;margin:0 auto}
+footer{border-top:1px solid var(--line);padding:14px max(16px,4vw) 26px;font-size:14px;color:var(--mute);max-width:1240px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.srcbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:5px 13px 5px 9px;font:600 13px/1 "Source Sans 3",sans-serif;cursor:pointer;min-height:32px}
+.srcbtn svg{width:16px;height:16px}
+.srcbtn:hover,.srcbtn[aria-expanded=true]{color:var(--ink);border-color:var(--edge)}
+.srcpanel{margin-top:10px;max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13.5px;line-height:1.45}
+.srcpanel[hidden]{display:none}
+.srcwrap{margin:16px 0 0}
+.srcbtn.sm{font-size:12.5px;padding:4px 11px 4px 8px;min-height:28px}
+.srcbtn.sm svg{width:14px;height:14px}
+.srcwrap .src{margin:8px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.srcwrap .src[hidden]{display:none}
 footer p{margin:4px 0}
 @media(max-width:600px){
  .bar{padding-bottom:8px;flex-wrap:nowrap;gap:10px}.brand{margin-right:0}.brand>div{display:none}
@@ -627,8 +640,11 @@ mark.srch{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
 <main id="main"></main>
 <button class="totop" id="totop" type="button" hidden aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <footer>
+  <button class="srcbtn" id="srcbtn" type="button" aria-expanded="false" aria-controls="srcpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Sources</button>
+  <div class="srcpanel" id="srcpanel" hidden>
   <p><b>Sources:</b> First Aid for the USMLE Step 1 2024 (FA), Boards &amp; Beyond slides (B&amp;B: Cardiology, Renal, Pulmonary, Endocrine, Reproductive, Hematology, MSK, Dermatology, Immunology, Infectious Disease, Gastrointestinal, Neurology, Psychiatry), Pathoma. Rewritten and condensed — every card lists its sources.</p>
   <p>Facts tagged <span class="out">outside source</span> are not in those three resources; they were added only where certain.</p>
+  </div>
 </footer>
 
 <script src="data/cardio.js"></script>
@@ -864,7 +880,12 @@ function systemsBar(){
     return `<button type="button" data-sys="${id}" style="--c:${c}" class="${id===sys?"on":""} ${ready?"":"soon"}" aria-pressed="${id===sys}"><span class="dot"></span>${esc(name)}${ready?"":" <small>soon</small>"}</button>`;
   }).join("");
   $("#sysname").textContent = SYSNAME[sys];
-  const on = $("#systems .on"); if (on) on.scrollIntoView({block:"nearest", inline:"nearest"});
+  const bar = $("#systems"), on = bar.querySelector(".on");
+  if (on && bar.scrollWidth > bar.clientWidth){
+    const br = bar.getBoundingClientRect(), r = on.getBoundingClientRect();
+    if (r.left < br.left + 8) bar.scrollLeft -= br.left + 8 - r.left;
+    else if (r.right > br.right - 8) bar.scrollLeft += r.right - (br.right - 8);
+  }
 }
 function notReady(what){
   const shared = cardsIn(sys);
@@ -885,11 +906,13 @@ function inOrder(xs, g){
 }
 function groupCards(g){ return inOrder(cardsIn(sys).filter(c=>gIn(c,sys)===g.id), g); }
 function groupDx(g){ return inOrder(dxIn(sys).filter(d=>gIn(d,sys)===g.id), g); }
+/* a group heading: the group's name and how many items it holds */
+const gHead = (name, n, one, many) => `<h3 class="gh"><span>${esc(name)}</span><small title="${n} ${n===1?one:many}">${n}<span class="vh"> ${n===1?one:many}</span></small></h3>`;
 function drugList(){
   const S = LOADED[sys];
   return S.groups.map(g=>{
     const cs = groupCards(g); if (!cs.length) return "";
-    return `<h3 class="gh">${esc(g.name)}</h3>`+cs.map(c=>`<a class="item ${R.id===c.id?"on":""}" href="#d-${c.id}"><b>${esc(c.title)}${noteMark("d-"+c.id)}</b><span>${esc(listSub(c))}</span></a>`).join("");
+    return gHead(g.name, cs.length, "drug", "drugs")+cs.map(c=>`<a class="item ${R.id===c.id?"on":""}" href="#d-${c.id}"><b>${esc(c.title)}${noteMark("d-"+c.id)}</b><span>${esc(listSub(c))}</span></a>`).join("");
   }).join("");
 }
 function sec(title, arr, cls=""){ return arr && arr.length ? `<section class="sec ${cls}"><h2>${title}</h2>${ul(arr)}</section>` : ""; }
@@ -900,6 +923,8 @@ function prevNext(list, i, pre, label){
 /* share links: the artifact's claude.ai address + the card's own #hash */
 const SHARE = location.origin + location.pathname.replace(/index\.html$/, "");
 const LINKSVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const INFOSVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const srcBox = t => t ? `<div class="srcwrap"><button class="srcbtn sm" type="button" data-src aria-expanded="false">${INFOSVG}Sources</button><p class="src" hidden>${esc(t)}</p></div>` : "";
 const copyBtn = h => `<button class="cpy" type="button" data-copy="${h}" title="Copy a link to this">${LINKSVG}<span>Copy link</span></button>`;
 /* personal notes on drug and condition cards: kept in the progress store (store.notes["d-id" | "x-id"]) */
 const NOTESVG = `<svg class="nmk" viewBox="0 0 24 24" role="img" aria-label="has your note"><title>Has your note</title><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -931,7 +956,7 @@ function drugCard(c){
     ${used.length?`<section class="sec"><h2>Used in</h2><div class="chips">${used.map(d=>`<a href="#x-${d.id}">${esc(d.name)}</a>`).join("")}</div></section>`:""}
     ${lists.length?`<section class="sec"><h2>Appears in lists</h2><div class="chips">${lists.map(l=>`<a href="#l-${l.id}">${esc(l.title)}</a>`).join("")}</div></section>`:""}
     ${studyBtn("d-"+c.id)}
-    <p class="src">Sources: ${esc(c.src||"")}</p>
+    ${srcBox(c.src)}
     ${prevNext(order, i, "d-", x=>x.title)}
   </article>`;
 }
@@ -956,7 +981,7 @@ function txList(){
   };
   return S.txGroups.map(g=>{
     const ds = groupDx(g); if (!ds.length) return "";
-    return `<h3 class="gh">${esc(g.name)}</h3>`+ds.filter(d=>!nests(d,sys)).map(d=>row(d, ds)).join("");
+    return gHead(g.name, ds.length, "condition", "conditions")+ds.filter(d=>!nests(d,sys)).map(d=>row(d, ds)).join("");
   }).join("");
 }
 function txNav(){
@@ -975,7 +1000,7 @@ function glanceView(){
   const nav = tc.length ? `<nav class="jump mj txj" aria-label="Algorithms, ladders and tables">${groups.map(g=>{ const xs = items(g); return xs.length ? `<div><b>${esc(g.name)}</b>${xs.map(c=>`<a href="#t-${c.id}"><span class="tkd">${txKind(c)}</span>${esc(c.short||c.title)}</a>`).join("")}</div>` : ""; }).join("")}</nav>` : "";
   return `<p class="note">The first move for every condition, with each topic's treatment algorithms, ladders and disease tables underneath. Tap a condition for its full treatment ladder.</p>${nav}` + groups.map(g=>{
     const ds = g.id==="_more" ? [] : groupTree(g), xs = items(g); if (!ds.length && !xs.length) return "";
-    return `<section class="glance"><h3 class="gh">${esc(g.name)}</h3>${ds.length ? `<table class="gl"><thead><tr><th scope="col">Condition</th><th scope="col">Use</th><th scope="col">Avoid</th></tr></thead><tbody>${ds.map(({d,depth})=>{
+    return `<section class="glance">${gHead(g.name, ds.length, "condition", "conditions")}${ds.length ? `<table class="gl"><thead><tr><th scope="col">Condition</th><th scope="col">Use</th><th scope="col">Avoid</th></tr></thead><tbody>${ds.map(({d,depth})=>{
       const av = d.lines.filter(l=>l[0]==="avoid");
       return `<tr${depth?` class="d${Math.min(depth,2)}"`:""}><th scope="row">${depth?`<span class="subar" aria-hidden="true">↳</span>`:""}<a class="xl" href="#x-${d.id}">${esc(depth ? kidName(d) : d.name)}</a></th><td data-l="Use">${cell(firstOf(d))}</td><td data-l="Avoid" class="${av.length?"":"none"}">${av.length?cell(av):"—"}</td></tr>`;
     }).join("")}</tbody></table>` : ""}${xs.map(txBox).join("")}</section>`;
@@ -1030,7 +1055,7 @@ function dxCard(d){
     ${kidsSec(d)}
     ${((rel)=>rel.length?`<section class="sec"><h2>Side by side</h2><div class="chips">${rel.map(c=>`<a href="#t-${c.id}">${esc(c.title)}</a>`).join("")}</div></section>`:"")(relTx(d))}
     ${studyBtn("x-"+d.id)}
-    <p class="src">Sources: ${esc(d.src||"")}</p>
+    ${srcBox(d.src)}
     ${prevNext(order, i, "x-", x=>x.name)}
   </article>`;
 }
@@ -1040,7 +1065,7 @@ function listsView(){
   const ls = homeFirst(Object.values(LIST).filter(l=>l.sys===sys || (l.also||[]).includes(sys)));
   return `<p class="note">Drug lists that cross systems — the classic "which drugs cause…" questions.</p><div class="lgrid">${ls.map(l=>`<section class="lbox" id="l-${l.id}">
     <div class="boxhead"><h3>${esc(l.title)}</h3>${copyBtn("l-"+l.id)}</div>${alsoTags(l)}${ul(l.items)}${l.tip?`<p><span class="tipl">${fmt(l.tip)}</span></p>`:""}${l.note?`<p>${fmt(l.note)}</p>`:""}
-    <p style="font-size:13px">Sources: ${esc(l.src)}</p></section>`).join("")}</div>`;
+    ${srcBox(l.src)}</section>`).join("")}</div>`;
 }
 /* ---------- step-up diagrams & antimicrobial maps ---------- */
 const CHIPRE = /^\{\{([\w-]+)(?:\|([^}]*))?\}\}([\s\S]*)$/;
@@ -1157,7 +1182,7 @@ function cmpBody(c){
   return c.type ? diagram(c) : `<div class="scroll"><table><thead><tr>${c.cols.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
     <tbody>${c.rows.map(r=>`<tr><th scope="row">${fmt(r[0])}</th>${r.slice(1).map(x=>`<td>${fmt(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
-const cmpFoot = c => `${c.note?`<p>${fmt(c.note)}</p>`:""}${c.tip?`<p><span class="tipl">${fmt(c.tip)}</span></p>`:""}<p style="font-size:13px">Sources: ${esc(c.src)}</p>`;
+const cmpFoot = c => `${c.note?`<p>${fmt(c.note)}</p>`:""}${c.tip?`<p><span class="tipl">${fmt(c.tip)}</span></p>`:""}${srcBox(c.src)}`;
 /* drug-vs-drug tables live in Pharmacology → Compare; disease ladders, algorithms and tables (tx) live in Treatment → At a glance */
 function compareView(){
   const cs = homeFirst(Object.values(CMP).filter(c=>!c.map && !c.tx && (c.sys===sys || (c.also||[]).includes(sys))));
@@ -1177,7 +1202,7 @@ function mapsView(){
     return `<h2 class="mgh">${esc(g.name)}</h2>${g.sub?`<p class="note">${fmt(g.sub)}</p>`:""}` + xs.map(m=>`<section class="cmp mapbox" id="c-${m.id}">
       <div class="boxhead"><h3>${esc(m.title)}</h3>${copyBtn("c-"+m.id)}</div>${alsoTags(m)}${m.cap?`<p class="mcap">${fmt(m.cap)}</p>`:""}${diagram(m)}
       ${m.note?`<p>${fmt(m.note)}</p>`:""}${m.tip?`<p><span class="tipl">${fmt(m.tip)}</span></p>`:""}
-      <p style="font-size:13px">Sources: ${esc(m.src)}</p></section>`).join(""); }).join("")}`;
+      ${srcBox(m.src)}</section>`).join(""); }).join("")}`;
 }
 
 /* ---------- Tips: every memory tip in this system on one page ---------- */
@@ -1195,9 +1220,9 @@ function tipsView(){
   const ohref = c => LIST[c.id] === c ? "#l-"+c.id : (c.tx && !c.map ? "#t-" : "#c-")+c.id;
   return `<p class="note">${nD+nT+nO} memory tips in ${esc(SYSNAME[sys])} — ${sum.join(", ")}. Tap a title to open it.</p>
   <nav class="jump mj tj" aria-label="Jump to a group">${dg.length?`<div><b>Drugs</b><div class="tjrow">${dg.map(x=>jb("tp-g-"+x.g.id, x.g.name)).join("")}</div></div>`:""}${tg.length?`<div><b>Conditions</b><div class="tjrow">${tg.map(x=>jb("tp-t-"+x.g.id, x.g.name)).join("")}</div></div>`:""}${nO?`<div><b>Lists &amp; tables</b><div class="tjrow">${jb("tp-o", "Lists, tables & maps")}</div></div>`:""}</nav>
-  ${dg.length?`<h2 class="mgh">Drugs</h2>`:""}${dg.map(x=>`<section class="tipg" id="tp-g-${x.g.id}"><h3 class="gh">${esc(x.g.name)}</h3><div class="tgrid">${x.xs.map(c=>
+  ${dg.length?`<h2 class="mgh">Drugs</h2>`:""}${dg.map(x=>`<section class="tipg" id="tp-g-${x.g.id}">${gHead(x.g.name, x.xs.length, "drug", "drugs")}<div class="tgrid">${x.xs.map(c=>
     `<article class="tipc"><a class="tipt" href="#d-${c.id}">${esc(c.title)}</a>${ul(c.tips)}</article>`).join("")}</div></section>`).join("")}
-  ${tg.length?`<h2 class="mgh">Conditions</h2>`:""}${tg.map(x=>`<section class="tipg" id="tp-t-${x.g.id}"><h3 class="gh">${esc(x.g.name)}</h3><div class="tgrid">${x.xs.map(({d,depth})=>
+  ${tg.length?`<h2 class="mgh">Conditions</h2>`:""}${tg.map(x=>`<section class="tipg" id="tp-t-${x.g.id}">${gHead(x.g.name, x.xs.length, "condition", "conditions")}<div class="tgrid">${x.xs.map(({d,depth})=>
     `<article class="tipc"><a class="tipt" href="#x-${d.id}">${depth?`<span class="subar" aria-hidden="true">↳ </span>`:""}${esc(d.name)}</a><div>${fmt(d.tip)}</div></article>`).join("")}</div></section>`).join("")}
   ${nO?`<section class="tipg" id="tp-o"><h2 class="mgh">Lists, tables &amp; maps</h2><div class="tgrid">${os.map(c=>
     `<article class="tipc"><span class="tipk">${okind(c)}</span><a class="tipt" href="${ohref(c)}">${esc(c.title)}</a><div>${fmt(c.tip)}</div></article>`).join("")}</div></section>`:""}`;
@@ -1309,7 +1334,7 @@ function cardsView(){
   const head = `${deckPicker()}<div class="fcbar">${seg}<div class="stats"><span><b>${st.n}</b>new</span><span><b>${st.d}</b>due</span><span><b>${st.l}</b>learned</span></div></div>`;
   const pct = session.total ? Math.round(100*session.done/session.total) : 0;
   const foot = `<div class="fcfoot"><span id="savewhere">${saveLabel()}</span><span id="reset"><button class="link" type="button" data-act="reset">Reset progress</button></span></div>`;
-  const back = `<button class="link fcback" type="button" data-act="undo" ${session.hist.length?"":"disabled"} title="Back to the card you just graded (Z)">← Back</button>`;
+  const back = `<button class="link fcback" type="button" data-act="undo" ${session.hist.length?"":"disabled"} title="Undo your last grade (Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Undo</button>`;
   if (session.i >= session.q.length){
     const msg = session.total ? `You went through ${session.total} card${session.total>1?"s":""}${session.missed?` and repeated ${session.missed} miss${session.missed>1?"es":""}`:""}.` : emptyMsg();
     return `${head}${session.hist.length?`<div class="fcnav">${back}</div>`:""}<div class="done"><h2>${session.total?"Session done":"All caught up"}</h2><p>${msg}</p>
@@ -1330,7 +1355,7 @@ function cardsView(){
       <button class="star${starred?" on":""}" type="button" data-act="star" aria-pressed="${starred}" aria-label="${starred?"Remove the star from":"Star"} this card" title="${starred?"Starred":"Star this card"} (S)">${starred?"★":"☆"}</button>
     </div>
     <div class="acts"><button class="again" type="button" data-act="again" ${flipped?"":"disabled"}>${lab("Again","again")}</button><button class="got" type="button" data-act="got" ${flipped?"":"disabled"}>${lab("Got it","got")}</button><button class="easy" type="button" data-act="easy" ${flipped?"":"disabled"}>${lab("Easy","easy")}</button></div>
-    <p class="hint keys">Keys: Space flip · 1 again · 2 got it · 3 easy · Z back · S star</p>
+    <p class="hint keys">Keys: Space flip · 1 again · 2 got it · 3 easy · Z undo · S star</p>
     <p class="hint swipes">Tap to flip · swipe right = got it · swipe left = again</p>
     ${foot}`;
 }
@@ -1374,9 +1399,9 @@ function qzAnswer(i){
   Z.n++; if (ok){ Z.r++; delete Z.miss[q.id]; } else Z.miss[q.id] = Date.now();
   store.ts = Date.now(); save();
   render();
-  const nx = $('[data-qz="next"]'); if (nx){ nx.focus({preventScroll:true}); const v = $(".qv"); if (v) v.scrollIntoView({block:"nearest"}); }
+  const nx = $('[data-qz="next"]'); if (nx) nx.focus({preventScroll:true});
 }
-function qzNext(){ qzNew(); render(); const o = $('[data-qopt="0"]'); if (o) o.focus({preventScroll:true}); const c = $(".qcard"); if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({block:"start"}); }
+function qzNext(){ qzNew(); render(); const o = $('[data-qopt="0"]'); if (o) o.focus({preventScroll:true}); }
 const cardsNav = () => `<nav class="sub" aria-label="Flashcard modes">${[["cards","Flashcards","fc"],["quiz","Which drug? quiz","quiz"]].map(([h,l,k])=>`<a href="#${h}" class="${R.sub===k?"on":""}">${l}</a>`).join("")}</nav>`;
 function quizView(){
   const own = qzIn(sys), sc = qzScope(), Z = qzStore();
@@ -1448,10 +1473,24 @@ function render(){
   } else if (R.id && R.tab==="tx" && R.sub==="glance"){
     const el = document.getElementById("t-"+R.id);
     if (el){ el.scrollIntoView({block:"start"}); el.classList.add("hl"); }
-  } else if (R.tab!=="cards"){
-    const li = $(".list .item.on"); if (li && window.innerWidth>=900) li.scrollIntoView({block:"nearest"});
-  }
+  } else if (R.tab!=="cards") keepSide();
 }
+/* where you were: page position for each list-type view (no card open), per system; the desktop side list's own scroll per tab + system */
+const scrollMem = {}, sideMem = {};
+const viewKey = r => r.id ? null : r.tab + "/" + r.sub + "/" + sys;
+const sideKey = () => R.tab + "/" + sys;
+function restoreScroll(){ const k = viewKey(R); window.scrollTo(0, k && scrollMem[k] != null ? scrollMem[k] : 0); }
+function keepSide(){
+  const side = $(".md .list"); if (!side || window.innerWidth < 900) return;
+  const k = sideKey(); if (sideMem[k] != null) side.scrollTop = sideMem[k];
+  const li = side.querySelector(".item.on"); if (!li) return;          // keep the open card's row visible inside the list only
+  const lr = li.getBoundingClientRect(), sr = side.getBoundingClientRect();
+  if (lr.top < sr.top) side.scrollTop -= sr.top - lr.top + 8;
+  else if (lr.bottom > sr.bottom) side.scrollTop += lr.bottom - sr.bottom + 8;
+}
+let memRaf = 0;
+window.addEventListener("scroll", ()=>{ if (memRaf) return; memRaf = requestAnimationFrame(()=>{ memRaf = 0; const k = viewKey(R); if (k) scrollMem[k] = window.scrollY; }); }, {passive:true});
+document.addEventListener("scroll", e=>{ const t = e.target; if (t && t.matches && t.matches(".md .list")) sideMem[sideKey()] = t.scrollTop; }, true);
 function setSticky(){
   const th = $("#top").offsetHeight, sb = $("#systems");
   const st = getComputedStyle(sb).position==="sticky" ? th + sb.offsetHeight : th;
@@ -1462,7 +1501,8 @@ let lastHash = location.hash;
 window.addEventListener("hashchange", ()=>{
   const detailNav = /^#[dx]-/.test(location.hash);
   render();
-  if (detailNav || !/^#[lct]-/.test(location.hash)) window.scrollTo(0,0);
+  if (detailNav) window.scrollTo(0,0);                      // a card opens at its top
+  else if (!/^#[lct]-/.test(location.hash)) restoreScroll(); // back to a list: where you left it
   lastHash = location.hash; closeResults(); afterNav();
 });
 
@@ -1500,12 +1540,14 @@ document.addEventListener("click", e=>{
   const sb = e.target.closest("[data-sys]");
   if (sb && R.tab==="cards" && R.sub!=="quiz" && (scope.kind!=="sys" || sb.dataset.sys!==sys)){ scope = {kind:"sys"}; prefSet("fcscope","sys"); session = null; }
   if (sb && R.tab==="cards" && R.sub==="quiz" && sb.dataset.sys!==sys && qz.scope==="sys") qz.q = null;
-  if (sb){ setSys(sb.dataset.sys); if (R.id){ location.hash = R.tab==="tx"?(R.sub==="glance"?"tx-glance":"tx"):R.tab==="cards"?"cards":(R.sub==="drugs"?"pharm":R.sub); } else render(); return; }
+  if (sb){ const was = sys; setSys(sb.dataset.sys); if (R.id){ location.hash = R.tab==="tx"?(R.sub==="glance"?"tx-glance":"tx"):R.tab==="cards"?"cards":(R.sub==="drugs"?"pharm":R.sub); } else { render(); if (sys!==was) restoreScroll(); } return; }
   const bk = e.target.closest("[data-back]");
   if (bk){ location.hash = bk.dataset.back.slice(1); return; }
   const sd = e.target.closest("[data-study]");
   if (sd){ const ref = sd.dataset.study, it = ref[0]==="d" ? CARD[ref.slice(2)] : DX[ref.slice(2)];
     scope = {kind:"card", id:ref, label: it.title || it.name}; session = null; location.hash = "cards"; return; }
+  const sx = e.target.closest("[data-src]");
+  if (sx){ const panel = sx.nextElementSibling, open = panel.hidden; panel.hidden = !open; sx.setAttribute("aria-expanded", String(open)); return; }
   const jp = e.target.closest("[data-jump]");
   if (jp){ const el = document.getElementById(jp.dataset.jump); if (el) el.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); return; }
   const qo = e.target.closest("[data-qopt]");
@@ -1663,6 +1705,11 @@ document.addEventListener("keydown", e=>{ if (e.key==="Escape" && !disp.hidden){
 const toTop = $("#totop"); let ttRaf = 0;
 function updTop(){ ttRaf = 0; toTop.hidden = !(window.scrollY > 900 && R.tab!=="cards"); }
 window.addEventListener("scroll", ()=>{ if (!ttRaf) ttRaf = requestAnimationFrame(updTop); }, {passive:true});
+$("#srcbtn").addEventListener("click", ()=>{
+  const p = $("#srcpanel"), b = $("#srcbtn"), open = p.hidden;
+  p.hidden = !open; b.setAttribute("aria-expanded", String(open));
+  if (open) p.scrollIntoView({block:"nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
 toTop.addEventListener("click", ()=>window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
 
 /* ---------- copy a link to a card, list or table ---------- */

@@ -1,5 +1,5 @@
 /* Step 1 Pharm offline cache. Built by build/standalone.py; the version changes with every content change. */
-const VERSION = "s1p-09b75bbf1b";
+const VERSION = "s1p-9f406187d4";
 const FONTS = "s1p-fonts";
 const APP = [
   "./",
